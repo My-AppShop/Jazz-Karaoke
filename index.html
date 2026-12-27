@@ -80,6 +80,14 @@ input[type=range]{accent-color:var(--bar);flex:1;min-width:0;height:22px;margin:
 .row:nth-child(even){background:#ffffff0a}
 .row .n{color:var(--muted);font:700 18px/1 var(--cond);min-width:24px;font-variant-numeric:tabular-nums}
 .row .t{flex:1;min-width:0}
+#res{border-left:0}
+#res .bar{padding:4px 6px 8px 10px;justify-content:space-between;flex-wrap:nowrap}
+#res .bar b{font:700 20px/1.1 var(--cond);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#res .bar .key{min-height:42px;font-size:17px}
+#res .row{min-height:62px;padding-left:7px}
+#res .row b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:17px;line-height:1.2}
+#res img{width:92px;height:52px;object-fit:cover;border-radius:4px;background:#111a2b;flex:none}
+#res .mini.go{background:linear-gradient(#f7c3e3,#e468b4);color:var(--now-ink)}
 .row b,.row small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row b{font-weight:600;font-size:18px}
 .row small{font-size:15px;color:var(--muted)}
@@ -130,11 +138,13 @@ dialog h2{margin:0;padding:15px 20px;font:700 26px/1 var(--cond);background:line
 kbd{font:700 16px/1 var(--cond);border:1px solid var(--line);border-radius:4px;padding:3px 7px;background:#05070d}
 .keys{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:9px 12px;align-items:center;font-size:16px}
 
+dialog a,#res a{color:#9fd0ff}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .steps li{display:grid;grid-template-columns:1fr auto;gap:3px 14px;align-items:center;padding:13px 14px;border:2px solid var(--line);border-radius:6px}
 .steps b{font:700 21px/1.1 var(--cond)}.steps span{grid-column:1;color:#b9c6d8;font-size:16px}
 .steps .key{grid-column:2;grid-row:1/3;min-width:112px}
 .steps .ok{border-color:#4ade80}.steps .wait{opacity:.5}
+@media(max-width:560px){.ws{display:none}}
 dialog{color-scheme:dark}
 @media(max-width:1130px){.wl{display:none}}
 #dPan{width:min(1240px,calc(100vw - 20px));height:calc(100dvh - 20px);max-width:none;max-height:none;overflow:hidden}
@@ -201,8 +211,6 @@ code{background:#05070d;border:1px solid var(--line);border-radius:4px;padding:2
   .tabs [aria-selected=true]{color:#fff;border-color:var(--now2)}
   .find,.panes{grid-template-columns:minmax(0,1fr)}
   .panes{flex:1}
-  .find>div:first-child{display:grid;grid-template-columns:auto 1fr}
-  .find .add{grid-column:1/-1}
   [data-tab=lib] .q,[data-tab=q] .l{display:none!important}
   .list{overflow:visible}.list+.list{border:0}
   .ctl{position:sticky;bottom:0;z-index:4;flex-wrap:wrap;justify-content:center;padding:9px 6px calc(9px + env(safe-area-inset-bottom));gap:9px 12px}
@@ -265,9 +273,9 @@ code{background:#05070d;border:1px solid var(--line);border-radius:4px;padding:2
       <button role="tab" data-t="q" aria-selected="false">PLAYLIST <span id="qCount"></span></button>
     </div>
     <div class="find">
-      <div class="l"><label for="fT">JUDUL LAGU</label><input id="fT" type="search" autocomplete="off">
-        <label for="fA">PENYANYI</label><input id="fA" type="search" autocomplete="off">
-        <button class="key add" id="bAdd"><svg class="i"><use href="#plus"/></svg>LAGU</button></div>
+      <div class="l"><input id="fT" type="search" autocomplete="off" enterkeyhint="search" aria-label="Cari judul lagu atau penyanyi" placeholder="Judul lagu atau penyanyi">
+        <button class="key add" id="bYt">CARI<span class="ws"> YOUTUBE</span></button>
+        <button class="key" id="bAdd" aria-label="Tambah lagu sendiri" title="Tambah lagu sendiri"><svg class="i"><use href="#plus"/></svg></button></div>
       <div class="q"><label for="plSel">PLAYLIST</label><select id="plSel"></select>
         <button class="key" id="plNew" title="Buat playlist baru">BARU</button>
         <button class="key" id="plMenu" aria-label="Kelola playlist" title="Kelola playlist"><svg class="i"><use href="#pen"/></svg></button></div>
@@ -276,6 +284,7 @@ code{background:#05070d;border:1px solid var(--line);border-radius:4px;padding:2
 
   <div class="panes">
     <ul class="list l" id="lib" aria-label="Daftar lagu"></ul>
+    <ul class="list l" id="res" aria-label="Hasil pencarian YouTube" hidden></ul>
     <ul class="list q" id="que" aria-label="Playlist"></ul>
   </div>
 
@@ -330,6 +339,7 @@ code{background:#05070d;border:1px solid var(--line);border-radius:4px;padding:2
   <label class="fld"><span>Nama aplikasi</span><input id="appName" maxlength="28" autocomplete="off"></label>
   <div class="fld"><span>Cadangan data</span><p>Berisi daftar lagu dan playlist. File MP3/MP4 tidak ikut, jadi perlu dipilih ulang di perangkat lain.</p>
     <div class="acts" style="justify-content:flex-start"><button class="key" id="bExp">SIMPAN CADANGAN</button><button class="key" id="bImp">MUAT CADANGAN</button><input type="file" id="impF" accept=".json,application/json" hidden></div></div>
+  <div class="fld"><span>Pencarian YouTube</span><p id="kInfo"></p><div class="acts" style="justify-content:flex-start"><button class="key" id="kOpen">ATUR KUNCI</button></div></div>
   <div class="fld"><span>Pintasan keyboard</span><div class="keys"><kbd>Spasi</kbd>Putar / jeda<kbd>N</kbd>Lagu berikutnya<kbd>↑ ↓</kbd>Volume<kbd>[ ]</kbd>Pitch<kbd>F</kbd>Layar penuh</div></div>
   <p>Pengembang: Jasrin R. Nupura, S.Pd., Gr.</p>
   <div class="acts"><button class="key go" data-close>SELESAI</button></div>
@@ -349,6 +359,19 @@ code{background:#05070d;border:1px solid var(--line);border-radius:4px;padding:2
     <div class="acts"><button class="key" id="yShare">AKTIFKAN SEKARANG</button></div></div>
   <div class="acts"><button class="key" data-close>TUTUP</button></div>
 </div></dialog>
+
+<dialog id="dKey"><h2>Hubungkan ke YouTube</h2><form class="in" id="fKey">
+  <p>Agar bisa mencari lagu langsung dari aplikasi, YouTube meminta sebuah kunci API. Kunci ini gratis dan cukup dipasang sekali di browser ini.</p>
+  <ol class="ins"><li><a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener">Buat project</a> di Google Cloud, lalu tekan Create.</li>
+  <li>Buka <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">YouTube Data API v3</a>, lalu tekan Enable.</li>
+  <li>Buka <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Credentials</a>, pilih Create credentials, lalu API key.</li>
+  <li>Batasi kuncinya: pada Websites isi <code id="kRef"></code>, dan pada API restrictions pilih YouTube Data API v3.</li>
+  <li>Salin kuncinya, lalu tempel di bawah ini.</li></ol>
+  <label class="fld"><span>Kunci API</span><input id="kVal" type="password" autocomplete="off" spellcheck="false"></label>
+  <p>Kunci hanya disimpan di browser ini dan tidak ikut dalam cadangan data. Jatah bawaannya 100 pencarian per hari.</p>
+  <p class="err" id="kErr" role="alert" hidden></p>
+  <div class="acts"><button type="button" class="key danger left" id="kDel">HAPUS KUNCI</button><button type="button" class="key" data-close>TUTUP</button><button class="key go" id="kOk">SIMPAN</button></div>
+</form></dialog>
 
 <dialog id="dRun"><h2>Teks berjalan</h2><form class="in" id="fRun">
   <label class="fld"><span>Tulisan</span><textarea id="rText" maxlength="400" style="min-height:96px" placeholder="mis. Selamat ulang tahun untuk Ibu Ani!"></textarea></label>
@@ -474,14 +497,14 @@ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('di
 let cat='ALL',selS=null,selQ=null;
 const optCat=a=>a.map(c=>`<option value="${c}">${c==='ALL'?'SEMUA MUSIK':c}</option>`).join('');
 $('cat').innerHTML=optCat(CATS);$('cat').onchange=e=>{cat=e.target.value;drawLib();$('lib').scrollTop=0};
-$('fT').oninput=$('fA').oninput=()=>drawLib();
+$('fT').oninput=()=>{showRes(false);drawLib()};
 const tag=s=>s.src==='yt'?'<span class="tag">YT</span>':have.has(s.id)?'<span class="tag">FILE</span>':'<span class="tag bad" title="File belum ada di perangkat ini">FILE?</span>';
 const ic=n=>`<svg class="i"><use href="#${n}"/></svg>`;
 function drawLib(){
-  const a=$('fT').value.trim().toLowerCase(),b=$('fA').value.trim().toLowerCase();
-  const r=D.songs.filter(s=>(cat==='ALL'||s.cat===cat)&&s.title.toLowerCase().includes(a)&&s.artist.toLowerCase().includes(b)).sort((x,y)=>x.title.localeCompare(y.title,'id'));
+  const w=ytId2($('fT').value)?[]:$('fT').value.toLowerCase().split(/\s+/).filter(Boolean);
+  const r=D.songs.filter(s=>(cat==='ALL'||s.cat===cat)&&w.every(x=>(s.title+' '+s.artist).toLowerCase().includes(x))).sort((x,y)=>x.title.localeCompare(y.title,'id'));
   $('lib').innerHTML=r.map((s,i)=>`<li class="row${s.id===selS?' sel':''}" data-id="${esc(s.id)}" tabindex="0"><span class="n">${i+1}</span><span class="t"><b>${esc(s.title)}</b><small>${esc(s.artist||'Tanpa nama penyanyi')} · ${esc(s.cat)}</small></span>${tag(s)}<button class="mini" data-e aria-label="Ubah ${esc(s.title)}" title="Ubah">${ic('pen')}</button><button class="mini" data-a aria-label="Masukkan ${esc(s.title)} ke playlist" title="Masukkan ke playlist">${ic('plus')}</button></li>`).join('')||
-   `<li class="empty">${D.songs.length?'<strong>Lagu tidak ditemukan</strong>Coba kata lain atau pilih SEMUA MUSIK.':'<strong>Belum ada lagu</strong>Tekan + LAGU untuk satu lagu, atau PANEL PENGELOLA untuk memasukkan banyak lagu sekaligus.'}</li>`;
+   `<li class="empty">${D.songs.length?'<strong>Belum ada di daftar Anda</strong>Tekan CARI YOUTUBE untuk mencarinya di YouTube.':'<strong>Belum ada lagu</strong>Ketik judul lagu di atas, lalu tekan CARI YOUTUBE.'}</li>`;
 }
 function drawQ(){
   const L=list();
@@ -543,6 +566,70 @@ function openSong(id){editId=id||null;const s=id&&song(id);$('fSong').reset();er
   if(s){$('sSrc').value=s.src;$('sUrl').value=s.src==='yt'?'https://youtu.be/'+s.yt:'';$('sT1').value=s.title;$('sA1').value=s.artist}
   $('sCat').value=s?s.cat:cat==='ALL'?'INDO':cat;srcUI();$('dSong').showModal()}
 $('bAdd').onclick=()=>openSong();
+
+/* ---------- cari langsung di YouTube (YouTube Data API v3) ---------- */
+const KK='jazz-karaoke-kunci',CK='jazz-karaoke-cari';
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+function ytId2(v){return /youtu/i.test(v)?ytId(v):null}
+let C={q:{},day:'',n:0};try{C={...C,...JSON.parse(ls.get(CK)||'{}')}}catch(e){}
+const pday=()=>new Date().toLocaleDateString('en-CA',{timeZone:'America/Los_Angeles'});
+const used=()=>C.day===pday()?C.n:0;
+function saveC(){const k=Object.keys(C.q).sort((a,b)=>C.q[b].t-C.q[a].t);k.slice(80).forEach(x=>delete C.q[x]);ls.set(CK,JSON.stringify(C))}
+for(const k in C.q)if(Date.now()-C.q[k].t>7*864e5)delete C.q[k];
+const plain=h=>new DOMParser().parseFromString(String(h||''),'text/html').body.textContent;
+const outUrl=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+let R={q:'',items:[],msg:''},rTok=0;
+function showRes(on){$('res').hidden=!on;$('lib').hidden=on;if(!on)rTok++}
+const inQ=id=>list().items.some(q=>{const s=song(q.sid);return s&&s.yt===id&&!q.done});
+function drawRes(){
+  $('res').innerHTML=`<li class="bar"><b>${esc(R.items.length?'YouTube: '+R.q:'YouTube')}</b><button class="key" data-back>LAGU SAYA</button></li>`+(R.msg?`<li class="empty">${R.msg}</li>`:'')+
+   R.items.map((v,i)=>`<li class="row" data-i="${i}" tabindex="0"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg"><span class="t"><b>${esc(v.t)}</b><small>${esc(v.c)}</small></span><button class="mini go" data-play aria-label="Putar sekarang: ${esc(v.t)}" title="Putar sekarang"><svg class="i f"><use href="#play"/></svg></button><button class="mini" data-add aria-label="Masukkan ke playlist: ${esc(v.t)}" title="Masukkan ke playlist">${inQ(v.id)?'✓':ic('plus')}</button></li>`).join('');
+  showRes(true)}
+const say=(h,p,q)=>{R.items=[];R.msg=`<strong>${esc(h)}</strong>${esc(p)}`+(q?` <a href="${esc(outUrl(q))}" target="_blank" rel="noopener">Cari di YouTube.com</a>, salin tautannya, lalu tempel di kotak pencarian.`:'');drawRes()};
+async function api(path,par,key){
+  const r=await fetch('https://www.googleapis.com/youtube/v3/'+path+'?'+new URLSearchParams({...par,key}));
+  const j=await r.json().catch(()=>({}));if(r.ok)return j;
+  const e=j.error||{},w=JSON.stringify(e);
+  throw{code:/quotaExceeded|dailyLimit|rateLimitExceeded|RATE_LIMIT|RESOURCE_EXHAUSTED/i.test(w)?'quota':/REFERRER|referer/i.test(w)?'ref':/SERVICE_DISABLED|accessNotConfigured|API_KEY_SERVICE_BLOCKED/i.test(w)?'off':/API_KEY_INVALID|keyInvalid|API key (not valid|expired)/i.test(w)?'key':'lain'}}
+const EM={quota:'Jatah pencarian hari ini sudah habis. Jatah terisi lagi sekitar pukul 15.00 atau 16.00 WITA.',ref:'Kunci ini tidak mengizinkan alamat aplikasi. Periksa isian Websites di Google Cloud.',off:'YouTube Data API v3 belum aktif untuk kunci ini. Tekan Enable di Google Cloud, tunggu beberapa menit, lalu coba lagi.',key:'Kunci API tidak dikenali. Salin ulang kuncinya.',lain:'YouTube menolak permintaan ini. Coba lagi sebentar lagi.',net:'YouTube tidak bisa dihubungi. Periksa sambungan internet.'};
+async function find(){
+  const raw=$('fT').value.trim();if(!raw){$('fT').focus();return toast('Ketik dulu judul lagu atau nama penyanyi.')}
+  document.body.dataset.tab='lib';document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.t==='lib'));
+  const id=ytId2(raw);
+  if(id){const k=++rTok,t=await ytTitle(id);if(k!==rTok)return;R={q:'tautan',msg:'',items:[{id,t:t||'Video YouTube '+id,c:'Dari tautan',a:!t}]};return drawRes()}
+  const q=/karaoke|instrumental|minus ?one|lirik|lyric/i.test(raw)?raw:raw+' karaoke',ck=q.toLowerCase().replace(/\s+/g,' ');
+  const key=ls.get(KK);
+  if(C.q[ck]){R={q:raw,msg:'',items:C.q[ck].r};drawRes();$('res').scrollTop=0;return}
+  if(!key)return openKey(true);
+  const k=++rTok;say('Mencari di YouTube…',raw);rTok=k;$('bYt').disabled=true;
+  try{
+    const j=await api('search',{part:'snippet',type:'video',videoEmbeddable:'true',videoSyndicated:'true',maxResults:50,regionCode:'ID',relevanceLanguage:'id',safeSearch:'moderate',q},key);
+    const it=(j.items||[]).filter(x=>x.id&&/^[\w-]{11}$/.test(x.id.videoId)).map(x=>({id:x.id.videoId,t:plain(x.snippet.title).slice(0,300),c:plain(x.snippet.channelTitle).slice(0,120)}));
+    C.n=used()+1;C.day=pday();if(it.length)C.q[ck]={t:Date.now(),r:it};saveC();
+    if(k!==rTok)return;
+    if(!it.length)say('Tidak ada hasil','Coba kata lain.',q);else{R={q:raw,msg:'',items:it};drawRes();$('res').scrollTop=0}
+  }catch(e){if(k===rTok)say('Pencarian gagal',EM[e.code]||EM.net,q)}
+  finally{$('bYt').disabled=false}}
+$('bYt').onclick=find;
+$('fT').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();find()}};
+/* lagu dari hasil pencarian otomatis tersimpan di daftar lagu, supaya nadanya diingat */
+function keep(v){let s=D.songs.find(x=>x.yt===v.id);if(!s){s={id:uid(),src:'yt',yt:v.id,title:v.t,artist:'',cat:cat==='ALL'?'OTHERS':cat,pitch:0};if(v.a)s.auto=1;D.songs.push(s);save();drawLib()}return s}
+function addRes(i){addQ(keep(R.items[i]).id);const t=$('res').scrollTop;drawRes();$('res').scrollTop=t}
+function playRes(i){const s=keep(R.items[i]),it=list().items,c=it.findIndex(x=>x.uid===P.item),q={uid:uid(),sid:s.id};if(c>=0)it[c].done=true;it.splice(c+1,0,q);playItem(q.uid);const t=$('res').scrollTop;drawRes();$('res').scrollTop=t}
+$('res').onclick=e=>{if(e.target.closest('[data-back]')){$('fT').value='';showRes(false);return drawLib()}
+  const r=e.target.closest('.row'),b=e.target.closest('button');if(!r)return;if(b)return'play' in b.dataset?playRes(+r.dataset.i):addRes(+r.dataset.i);
+  $('res').querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));r.classList.add('sel')};
+$('res').ondblclick=e=>{const r=e.target.closest('.row');if(r&&!e.target.closest('button'))addRes(+r.dataset.i)};
+$('res').onkeydown=e=>{if(e.key==='Enter'&&e.target.matches('.row'))addRes(+e.target.dataset.i)};
+let kFind=false;
+function kDraw(){$('kInfo').textContent=ls.get(KK)?'Terhubung. Dipakai di perangkat ini hari ini: '+used()+' dari 100 pencarian.':'Belum terhubung.'}
+function openKey(f){kFind=!!f;$('kVal').value='';$('kErr').hidden=true;$('kDel').hidden=!ls.get(KK);$('kRef').textContent=/^http/.test(location.protocol)?location.origin+'/*':'alamat GitHub Pages Anda';$('dKey').showModal()}
+$('kOpen').onclick=()=>openKey(false);
+$('kDel').onclick=()=>{ls.del(KK);kDraw();$('dKey').close();toast('Kunci dihapus dari browser ini.')};
+$('fKey').onsubmit=async e=>{e.preventDefault();const v=$('kVal').value.trim(),er=m=>{$('kErr').textContent=m;$('kErr').hidden=false};
+  if(!v)return er('Tempel dulu kunci API-nya.');$('kErr').hidden=true;$('kOk').disabled=true;
+  try{await api('videos',{part:'id',chart:'mostPopular',maxResults:1},v);ls.set(KK,v);kDraw();$('dKey').close();toast('YouTube terhubung. Silakan cari lagu.');if(kFind)find()}
+  catch(x){er(EM[x.code]||EM.net)}$('kOk').disabled=false};
 $('sSrc').onchange=()=>{err();srcUI()};
 const fromName=n=>{const p=n.replace(/\.[^.]+$/,'').replace(/_/g,' ').split(/\s+-\s+/);return[p[0].trim()||'Tanpa judul',p.slice(1).join(' - ').trim()]};
 $('sFile').onchange=()=>{srcUI();const f=$('sFile').files;if(f.length===1&&!$('sT1').value){[$('sT1').value,$('sA1').value]=fromName(f[0].name)}};
@@ -800,7 +887,7 @@ document.addEventListener('keydown',e=>{
   if(f){e.preventDefault();f()}});
 
 /* pengaturan & cadangan */
-$('bSet').onclick=()=>{$('appName').value=D.name;$('dSet').showModal()};
+$('bSet').onclick=()=>{kDraw();$('appName').value=D.name;$('dSet').showModal()};
 $('appName').oninput=e=>{D.name=e.target.value.trim()||'JAZZ KARAOKE';save();drawNow()};
 $('bExp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,1)],{type:'application/json'}));a.download='cadangan-karaoke.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
 $('bImp').onclick=()=>$('impF').click();
