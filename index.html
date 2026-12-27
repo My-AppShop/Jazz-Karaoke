@@ -44,7 +44,10 @@ svg.f{fill:currentColor}
 
 .only{display:none}
 
-.run{flex:none;overflow:hidden;height:44px;position:relative;font:700 29px/44px var(--cond);white-space:nowrap;background:linear-gradient(90deg,#16385f,#5b2a63)}.run:not(.go){display:none}
+.top>.run{flex:1 1 0;min-width:0;overflow:hidden;height:46px;pointer-events:none;font:700 30px/46px var(--cond);white-space:nowrap;text-shadow:0 0 5px #000,0 2px 4px #000,0 0 12px #000c;-webkit-mask:linear-gradient(90deg,#0000,#000 28px calc(100% - 28px),#0000);mask:linear-gradient(90deg,#0000,#000 28px calc(100% - 28px),#0000)}
+.run:not(.go){display:none}#catM.open~.run{display:none}
+#tmr{position:absolute;left:10px;top:64px;z-index:3;min-width:46px;padding:6px 9px;border-radius:12px;background:#b71f2af2;color:#fff;font:800 24px/1 var(--cond);font-variant-numeric:tabular-nums;text-align:center;pointer-events:none;box-shadow:0 4px 14px #0007}
+.fs #tmr{top:12px}
 .run span{display:inline-block;padding:0 6px;will-change:transform}
 
 .run.go span{animation:jalan var(--dur,18s) linear infinite}
@@ -65,7 +68,6 @@ svg.f{fill:currentColor}
 .sign.song h1{font-size:clamp(32px,5vw,84px);line-height:.95}
 .sign p{margin:14px 0 0;font-size:clamp(17px,1.7vw,28px);color:#cfe4fb;text-wrap:balance}
 
-#app:has(.run.go) .top{top:44px}
 /* progres */
 .prog{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,38%) minmax(0,1fr);gap:16px;align-items:center;padding:5px 18px;background:#0d1d36;font-size:15px;min-height:34px}
 .prog span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -82,7 +84,7 @@ input[type=range]{accent-color:var(--bar);flex:1;min-width:0;height:22px;margin:
 .key.add{background:linear-gradient(#f7c3e3,#e468b4);color:var(--now-ink);border-color:#ffd9ef}
 
 /* daftar */
-.panes{min-height:0;flex:none;height:max(150px,27dvh);background:linear-gradient(#000,#0b1220)}
+.panes{min-height:0;flex:none;height:max(150px,23dvh);background:linear-gradient(#000,#0b1220)}
 .list{overflow-y:auto;min-height:0;margin:0;padding:5px;list-style:none;scrollbar-color:var(--bar) #111a2b}
 .list+.list{border-left:12px solid #111a2b}
 .row{display:flex;align-items:center;gap:11px;min-height:50px;padding:3px 7px 3px 13px;border-radius:4px;cursor:pointer;user-select:none}
@@ -189,6 +191,7 @@ dialog{color-scheme:dark}
 textarea{width:100%;min-height:170px;resize:vertical;border:2px solid var(--line);border-radius:5px;background:#05070d;color:#fff;padding:11px 12px;font:500 16px/1.5 var(--body)}
 .bar{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
 .bar select,.bar input[type=search],td select{height:46px;border:2px solid var(--line);border-radius:5px;background:#05070d;padding:0 10px;min-width:0}
+.tn{display:flex;align-items:center;gap:8px}.bar .tn input{width:92px;height:46px;border:2px solid var(--line);border-radius:5px;background:#05070d;padding:0 10px;font-size:20px;font-weight:600}.box select{height:46px;border:2px solid var(--line);border-radius:5px;background:#05070d;padding:0 10px;min-width:0}
 .bar label.ck{display:flex;gap:9px;align-items:center;min-height:44px;cursor:pointer}
 input[type=checkbox]{width:22px;height:22px;accent-color:var(--now2);margin:0;flex:none}
 #bMsg{white-space:pre-line}
@@ -213,7 +216,7 @@ code{background:#05070d;border:1px solid var(--line);border-radius:4px;padding:2
 #toast.show a{pointer-events:auto}
 
 /* layar penuh */
-.fs #stage{min-height:0}.fs .top{opacity:0;transition:opacity .35s}.fs .top.show,.fs.fsc .top,.fs .top:has(:focus-visible){opacity:1}.fs .only{display:inline-flex}
+.fs #stage{min-height:0}.fs .top .r{opacity:0;transition:opacity .35s}.fs .top.show .r,.fs.fsc .top .r,.fs .top .r:has(:focus-visible){opacity:1}.fs .only{display:inline-flex}
 .fs .find,.fs .panes,.fs .edit,.fs .tabs,.fs:not(.fsc) .ctl,.fs:not(.fsc) .prog{display:none}
 
 @media(max-width:1180px){
@@ -224,12 +227,12 @@ code{background:#05070d;border:1px solid var(--line);border-radius:4px;padding:2
 }
 @media(max-width:1290px){.ctl{gap:9px 8px;padding-left:8px;padding-right:8px}.grp{gap:5px}.round{width:46px;height:46px;font-size:21px}.cb{padding:0 9px;min-width:44px}.knob .cb{width:44px;min-width:44px}.st{min-width:54px}.led{min-width:52px}}
 @media(max-width:1130px){.ctl{justify-content:center}.tx{display:none}}
-@media(max-height:680px) and (min-width:821px){#stage{min-height:200px}.panes{height:max(112px,25dvh)}.find>div{padding-top:5px;padding-bottom:5px}}
+@media(max-height:680px) and (min-width:821px){#stage{min-height:200px}.panes{height:max(112px,22dvh)}.find>div{padding-top:5px;padding-bottom:5px}}
 @media(max-width:820px){
   body{overflow:auto}
   #app{height:auto;min-height:100dvh}
   body:not(.fs) .top{position:static;padding:7px 8px;background:linear-gradient(#1f4b7a,#12305a)}
-  .run{font-size:23px;height:38px;line-height:38px}
+  .top>.run{font-size:24px}#tmr{top:8px;left:8px}
   #stage{aspect-ratio:16/9;min-height:200px;flex:none;position:sticky;top:0;z-index:3}
   .sign{padding-right:32%}
   .prog{grid-template-columns:1fr;gap:3px;padding:7px 12px}
@@ -279,11 +282,11 @@ code{background:#05070d;border:1px solid var(--line);border-radius:4px;padding:2
   <header class="top">
     <button class="key ic edit" id="catB" aria-expanded="false" aria-controls="catM" title="Jenis musik" aria-label="Jenis musik"><svg class="i"><use href="#genre"/></svg></button>
     <div class="edit" id="catM" role="group" aria-label="Pilih jenis musik"></div>
+    <div class="run" id="run"><span id="runT"></span></div>
     <div class="r"><button class="key ic edit" id="bPanel" aria-label="Panel pengelola dan pengaturan" title="Panel pengelola dan pengaturan"><svg class="i"><use href="#gear"/></svg></button>
     <button class="key ic only" id="bCtl" aria-label="Tampilkan atau sembunyikan tombol" title="Tampilkan atau sembunyikan tombol"><svg class="i"><use href="#slid"/></svg></button>
     <button class="key ic" id="cFull"><svg class="i"><use href="#full"/></svg></button></div>
   </header>
-  <div class="run" id="run"><span id="runT"></span></div>
 
   <main id="stage">
     <canvas id="amb" width="48" height="27" aria-hidden="true"></canvas>
@@ -291,6 +294,7 @@ code{background:#05070d;border:1px solid var(--line);border-radius:4px;padding:2
       <div class="sign" id="sign"><h1 id="sT"></h1><p id="sP"></p></div></div>
     <video id="vid" playsinline hidden></video>
     <div id="ytBox" hidden><div id="yt"></div></div>
+    <div id="tmr" role="timer" aria-label="Sisa waktu" hidden></div>
   </main>
 
   <div class="prog">
@@ -403,6 +407,20 @@ code{background:#05070d;border:1px solid var(--line);border-radius:4px;padding:2
   <div class="acts"><button type="button" class="key go" data-close>SELESAI</button></div>
 </form></dialog>
 
+<dialog id="dPin"><h2>Pengaturan terkunci</h2><form class="in" id="fPin">
+  <label class="fld"><span>Masukkan kunci</span><input id="pinV" type="password" autocomplete="off" maxlength="32"></label>
+  <p class="err" id="pinE" role="alert" hidden></p>
+  <div class="acts"><button type="button" class="key" data-close>BATAL</button><button class="key go" id="pinOk">BUKA</button></div>
+</form></dialog>
+
+<dialog id="dKp"><h2 id="kpH"></h2><form class="in" id="fKp">
+  <label class="fld"><span>Kunci baru (minimal 4 huruf atau angka)</span><input id="kpA" type="password" autocomplete="new-password" maxlength="32"></label>
+  <label class="fld"><span>Ulangi kunci baru</span><input id="kpB" type="password" autocomplete="new-password" maxlength="32"></label>
+  <p>Catat kunci ini di tempat aman. Jika lupa, kunci hanya bisa dihapus dengan menghapus data situs di browser, dan daftar lagu ikut terhapus. Simpan cadangan data dulu.</p>
+  <p class="err" id="kpE" role="alert" hidden></p>
+  <div class="acts"><button type="button" class="key" data-close>BATAL</button><button class="key go">SIMPAN</button></div>
+</form></dialog>
+
 <dialog id="dRun"><h2>Teks berjalan</h2><form class="in" id="fRun">
   <label class="fld"><span>Tulisan</span><textarea id="rText" maxlength="400" style="min-height:96px" placeholder="mis. Selamat ulang tahun untuk Ibu Ani!"></textarea></label>
   <div class="two"><label class="fld"><span>Kecepatan</span><select id="rSpd"><option value="60">Lambat</option><option value="110">Sedang</option><option value="190">Cepat</option></select></label>
@@ -416,6 +434,12 @@ code{background:#05070d;border:1px solid var(--line);border-radius:4px;padding:2
   <div class="duo" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))">
   <section class="box"><h3>Pencarian YouTube</h3><p id="kInfo"></p><div class="bar"><button class="key" id="kOpen">ATUR KUNCI</button></div></section>
   <section class="box"><h3>Ekstensi pitch dan vokal YouTube</h3><p id="xInfo"></p><div class="bar"><button class="key" id="xOpen">CARA MEMASANG</button><button class="key" id="xGet2">UNDUH</button></div></section>
+  <section class="box"><h3>Timer penggunaan</h3><p id="tInfo" role="status"></p>
+    <div class="bar"><label class="tn"><input type="number" id="tJ" min="0" max="999" inputmode="numeric" value="1">jam</label><label class="tn"><input type="number" id="tM" min="0" max="59999" inputmode="numeric" value="0">menit</label></div>
+    <div class="bar"><button class="key go" id="tGo">MULAI</button><button class="key" id="tAdd">TAMBAH WAKTU</button><button class="key" id="tPz">JEDA</button><button class="key danger" id="tX">MATIKAN</button></div>
+    <label class="fld"><span>Saat waktu habis</span><select id="tMode"><option value="info">Tampilkan WAKTU HABIS saja</option><option value="stop">Berhenti setelah lagu ini selesai</option></select></label></section>
+  <section class="box"><h3>Kunci pengaturan</h3><p id="kpInfo"></p>
+    <div class="bar"><button class="key" id="kpSet">PASANG KUNCI</button><button class="key danger" id="kpDel">HAPUS KUNCI</button></div></section>
   <section class="box"><h3>Teks berjalan</h3><p id="rInfo"></p><div class="bar"><button class="key" id="bRun">TULIS ATAU UBAH</button></div></section>
   <section class="box"><h3>Nama aplikasi</h3><div class="bar"><input type="search" id="appName" maxlength="28" autocomplete="off" aria-label="Nama aplikasi" style="flex:1"></div></section>
   <section class="box"><h3>Cadangan data</h3><p>Berisi daftar lagu dan playlist. File MP3/MP4 tidak ikut, jadi perlu dipilih ulang di perangkat lain.</p>
@@ -647,7 +671,7 @@ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('di
 let cat='ALL',selS=null,selQ=null;
 const optCat=a=>a.map(c=>`<option value="${c}">${c==='ALL'?'SEMUA MUSIK':c}</option>`).join('');
 $('catM').innerHTML=CATS.map(c=>`<button class="key" data-c="${c}" aria-pressed="${c==='ALL'}">${c==='ALL'?'SEMUA':c}</button>`).join('');
-function catOpen(on){$('catM').classList.toggle('open',on);$('catB').setAttribute('aria-expanded',on)}
+function catOpen(on){if(!on)setTimeout(()=>drawRun(),0);$('catM').classList.toggle('open',on);$('catB').setAttribute('aria-expanded',on)}
 $('catB').onclick=()=>catOpen(!$('catM').classList.contains('open'));
 $('catM').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;$('catM').querySelectorAll('.key').forEach(x=>x.setAttribute('aria-pressed',x===b));
   $('catB').classList.toggle('on',cat!=='ALL');$('catB').title='Jenis musik: '+(cat==='ALL'?'semua':cat);showRes(false);drawLib();$('lib').scrollTop=0;catOpen(false)};
@@ -763,7 +787,7 @@ async function find(){
   const q=/karaoke|instrumental|minus ?one|lirik|lyric/i.test(raw)?raw:raw+' karaoke',ck=q.toLowerCase().replace(/\s+/g,' ');
   const key=ls.get(KK);
   if(C.q[ck]){R={q:raw,msg:'',items:C.q[ck].r};drawRes();$('res').scrollTop=0;return}
-  if(!key)return openKey(true);
+  if(!key)return gate(()=>openKey(true));
   const k=++rTok;say('Mencari di YouTube…',raw);rTok=k;$('bYt').disabled=true;
   try{
     const j=await api('search',{part:'snippet',type:'video',videoEmbeddable:'true',videoSyndicated:'true',maxResults:50,regionCode:'ID',relevanceLanguage:'id',safeSearch:'moderate',q},key);
@@ -820,7 +844,43 @@ function delSongs(ids){const z=new Set(ids);if(z.has(P.sid))stop();D.songs.forEa
 
 /* ---------- panel pengelola ---------- */
 const pick=new Set();
-$('bPanel').onclick=()=>{pick.clear();$('bMsg').textContent='';drawPan(true);kDraw();$('appName').value=D.name;ptab(0);$('dPan').showModal()};
+/* ---------- kunci pengaturan ---------- */
+const PK='jazz-karaoke-gembok';let pinFn=null,pinBad=0,pinTill=0;
+const hexs=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function pinHash(t,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(t),'PBKDF2',false,['deriveBits']);
+  return hexs(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode(salt),iterations:150000},k,256))}
+const pinGet=()=>{try{const j=JSON.parse(ls.get(PK));return j&&j.h&&j.s?j:null}catch(e){return null}};
+function gate(fn){if(!pinGet())return fn();pinFn=fn;$('pinV').value='';$('pinE').hidden=true;$('dPin').showModal();$('pinV').focus()}
+$('fPin').onsubmit=async e=>{e.preventDefault();const er=m=>{$('pinE').textContent=m;$('pinE').hidden=false},w=Math.ceil((pinTill-Date.now())/1000);
+  if(w>0)return er('Terlalu banyak salah. Coba lagi '+w+' detik lagi.');const j=pinGet();if(!j){$('dPin').close();return pinFn()}
+  $('pinOk').disabled=true;const ok=await pinHash($('pinV').value,j.s)===j.h;$('pinOk').disabled=false;$('pinV').value='';
+  if(!ok){if(++pinBad>=5){pinBad=0;pinTill=Date.now()+30000}$('pinV').focus();return er('Kunci salah.')}
+  pinBad=0;$('dPin').close();const f=pinFn;pinFn=null;f&&f()};
+function kpDraw(){const on=!!pinGet();$('kpInfo').textContent=on?'Terkunci. Roda gigi hanya bisa dibuka dengan kunci.':'Belum dikunci. Siapa pun bisa membuka pengaturan.';$('kpSet').textContent=on?'GANTI KUNCI':'PASANG KUNCI';$('kpDel').hidden=!on}
+$('kpSet').onclick=()=>{$('kpH').textContent=pinGet()?'Ganti kunci':'Pasang kunci';$('kpA').value=$('kpB').value='';$('kpE').hidden=true;$('dKp').showModal()};
+$('fKp').onsubmit=async e=>{e.preventDefault();const a=$('kpA').value,er=m=>{$('kpE').textContent=m;$('kpE').hidden=false};
+  if(a.length<4)return er('Kunci minimal 4 huruf atau angka.');if(a!==$('kpB').value)return er('Kedua isian belum sama.');
+  const s=uid()+uid();ls.set(PK,JSON.stringify({s,h:await pinHash(a,s)}));if(!pinGet())return er('Kunci tidak bisa disimpan di browser ini.');
+  $('kpA').value=$('kpB').value='';$('dKp').close();kpDraw();toast('Pengaturan sudah dikunci.')};
+$('kpDel').onclick=()=>ask('Hapus kunci?','Setelah dihapus, siapa pun bisa membuka pengaturan.','HAPUS',()=>{ls.del(PK);kpDraw()});
+
+/* ---------- timer penggunaan ---------- */
+const TK='jazz-karaoke-timer';let T={end:0,left:0,mode:'info'};try{const j=JSON.parse(ls.get(TK));if(j)T={end:+j.end||0,left:+j.left||0,mode:j.mode==='stop'?'stop':'info'}}catch(e){}
+const tSave=()=>{ls.set(TK,JSON.stringify(T));tick()},tOn=()=>T.end>0||T.left>0,tLeft=()=>T.left||Math.max(0,T.end-Date.now());
+const timeUp=()=>tOn()&&!T.left&&tLeft()<=0&&T.mode==='stop';
+const clock=ms=>{const s=Math.ceil(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),d=String(s%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+d:m+':'+d};
+const tDur=()=>{const v=(Math.max(0,+$('tJ').value||0)*60+Math.max(0,+$('tM').value||0))*60000;if(v<1000){toast('Isi dulu lama waktunya.');return 0}return v};
+function tick(){const on=tOn(),l=tLeft(),show=on&&l<=180000,t=$('tmr');t.hidden=!show;if(show){const x=l>0?clock(l):'WAKTU HABIS';if(t.textContent!==x)t.textContent=x}
+  if($('dPan').open){$('tInfo').textContent=!on?'Belum aktif.':l<=0?'Waktu habis.':'Sisa waktu '+clock(l)+(T.left?' (dijeda)':'');$('tAdd').hidden=$('tX').hidden=!on;$('tPz').hidden=!on||l<=0;$('tPz').textContent=T.left?'LANJUTKAN':'JEDA';$('tGo').textContent=on?'ATUR ULANG':'MULAI'}}
+$('tGo').onclick=()=>{const v=tDur();if(v){T.end=Date.now()+v;T.left=0;tSave()}};
+$('tAdd').onclick=()=>{const v=tDur();if(!v)return;if(T.left)T.left+=v;else T.end=Math.max(T.end,Date.now())+v;tSave()};
+$('tPz').onclick=()=>{if(T.left){T.end=Date.now()+T.left;T.left=0}else{T.left=Math.max(1,tLeft());T.end=0}tSave()};
+$('tX').onclick=()=>{T.end=T.left=0;tSave()};
+$('tMode').value=T.mode;$('tMode').onchange=e=>{T.mode=e.target.value;tSave()};
+setInterval(tick,500);setTimeout(tick,0);
+
+$('bPanel').onclick=()=>gate(openPanel);
+function openPanel(){pick.clear();$('bMsg').textContent='';drawPan(true);kDraw();$('appName').value=D.name;ptab(0);kpDraw();$('dPan').showModal();tick()}
 function dev(on){$('devT').hidden=!on;$('bDev').setAttribute('aria-expanded',on)}
 $('bDev').onclick=()=>dev($('devT').hidden);
 $('dPan').addEventListener('click',e=>{if(!e.target.closest('.devw'))dev(false)});$('dPan').addEventListener('close',()=>dev(false));
@@ -958,6 +1018,7 @@ setInterval(()=>{if(!document.hidden)ambient()},700);
 function show(w){$('idle').hidden=w!=='idle';vid.hidden=w!=='vid';$('ytBox').hidden=w!=='yt';fDelay();ambient()}
 function halt(){P.tok++;vid.pause();if(P.url){vid.removeAttribute('src');vid.load();URL.revokeObjectURL(P.url);P.url=null}if(yt&&yt.stopVideo&&P.src==='yt')yt.stopVideo();P.on=false;P.src=null}
 async function playItem(u){
+  if(timeUp())return toast('Waktu penggunaan sudah habis.');
   const q=list().items.find(x=>x.uid===u),s=q&&song(q.sid);if(!s)return;
   ensureAudio();halt();const k=P.tok;
   Object.assign(P,{item:u,sid:s.id,src:s.src,gap:-1,wait:true});q.done=false;selQ=u;save();
@@ -980,7 +1041,7 @@ vid.onloadedmetadata=()=>{if(P.src==='file')show(vid.videoWidth?'vid':'idle')};
 vid.onplay=()=>{P.on=true;P.wait=false;drawState()};vid.onpause=()=>{if(P.src==='file'){P.on=false;drawState()}};
 vid.onended=()=>finished();
 vid.onerror=()=>{if(P.src==='file'&&P.url){toast('Format file ini tidak didukung browser. Gunakan MP3, WAV, atau MP4 (H.264).');stop()}};
-function finished(){if(!P.sid)return;const n=nextItem();D.lists.forEach(l=>l.items=l.items.filter(x=>x.uid!==P.item));save();if(n)playItem(n.uid);else{stop();toast('Semua lagu di playlist sudah dinyanyikan.')}}
+function finished(){if(!P.sid)return;const n=nextItem();D.lists.forEach(l=>l.items=l.items.filter(x=>x.uid!==P.item));save();if(n&&!timeUp())playItem(n.uid);else{stop();toast(timeUp()?'Waktu penggunaan sudah habis.':'Semua lagu di playlist sudah dinyanyikan.')}}
 function stop(){halt();P.item=P.sid=null;P.gap=-1;show('idle');P.vol=D.vol;drawVol();drawPitch();drawQ();drawState()}
 function play(){
   ensureAudio();
