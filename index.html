@@ -28,39 +28,46 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2.2;stroke
 svg.f{fill:currentColor}
 :focus-visible{outline:3px solid var(--glow);outline-offset:2px}
 
-#app{height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(270px,1fr) auto auto minmax(150px,27%) auto}
+#app{height:100dvh;display:flex;flex-direction:column;position:relative}
 
 /* kategori */
-.top{display:flex;align-items:center;gap:8px;padding:6px 10px 6px 14px;background:linear-gradient(#000,#111a2b)}
+.top{position:absolute;inset:0 0 auto 0;z-index:4;display:flex;align-items:flex-start;gap:8px;padding:10px;pointer-events:none}.top>*{pointer-events:auto}
 .key{border:2px solid var(--line);border-radius:6px;background:linear-gradient(#1b2436,#05070d 55%);font:700 20px/1 var(--cond);letter-spacing:.03em;transition:border-color .15s,box-shadow .15s,transform .1s}
 .key{min-height:48px;min-width:50px;padding:0 13px;display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:none}
-.top .key{min-height:42px;height:42px;font-size:22px}
+.top .key{min-height:46px;height:46px;font-size:23px;background:#0a1424d9;border-color:#5f789c;border-radius:14px;box-shadow:0 4px 14px #0007}
+.top .r{display:flex;gap:8px;margin-left:auto}
 .ic{position:relative;width:50px;padding:0}.ic.on{border-color:var(--now1);color:var(--now1)}
-.ic select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
-.ic:focus-within{outline:3px solid var(--glow);outline-offset:2px}.ic select:focus,.ic:focus-within:not(:has(:focus-visible)){outline:0}
+#catM{display:flex;gap:7px;min-width:0;flex:0 1 auto;max-width:0;opacity:0;visibility:hidden;overflow-x:auto;scrollbar-width:none;border-radius:14px;transition:max-width .28s ease,opacity .2s,visibility .28s}
+#catM.open{max-width:1500px;opacity:1;visibility:visible}#catM::-webkit-scrollbar{display:none}
+.top #catM .key{font:700 18px/1 var(--cond);min-width:0;padding:0 11px}
+#catM .key[aria-pressed=true]{background:linear-gradient(#ee6cbb,#b52580);border-color:#ffc3e5}
+
 .only{display:none}
-#cat option{background:#0F172A;color:#fff}
-.run{flex:1;min-width:0;overflow:hidden;height:42px;position:relative;font:700 27px/42px var(--cond);white-space:nowrap}
+
+.run{flex:none;overflow:hidden;height:44px;position:relative;font:700 29px/44px var(--cond);white-space:nowrap;background:linear-gradient(90deg,#16385f,#5b2a63)}.run:not(.go){display:none}
 .run span{display:inline-block;padding:0 6px;will-change:transform}
-.run:not(.go) span{font-size:21px;color:var(--muted)}
+
 .run.go span{animation:jalan var(--dur,18s) linear infinite}
 @keyframes jalan{from{transform:translateX(var(--from))}to{transform:translateX(-100%)}}
 @media(hover:hover){.key:hover{border-color:var(--glow);box-shadow:0 0 12px #3d9bff88}}
 .key:active{transform:scale(.96)}
 
 /* layar */
-#stage{position:relative;overflow:hidden;background:#000;min-height:0}
+#stage{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 30%,#1b4a78,#0a1830 75%);flex:1 1 0;min-height:270px;container-type:size}
+#amb{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;filter:blur(26px) brightness(.62) saturate(1.35);transform:scale(1.1)}
 #ytBox,#vid,#idle{position:absolute;inset:0;width:100%;height:100%}
 #ytBox iframe{width:100%;height:100%;border:0;display:block}
-#vid{object-fit:contain;background:#000}
+#vid{object-fit:contain}
+#ytBox{inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100cqw,177.78cqh);height:min(100cqh,56.25cqw)}
 #idle canvas{position:absolute;inset:0;width:100%;height:100%}
 .sign{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 38% 0 5%;text-shadow:0 3px 22px #000b}
 .sign h1{margin:0;font:800 clamp(38px,7.2vw,118px)/.88 var(--cond);letter-spacing:-.01em;text-wrap:balance;overflow-wrap:anywhere}
 .sign.song h1{font-size:clamp(32px,5vw,84px);line-height:.95}
 .sign p{margin:14px 0 0;font-size:clamp(17px,1.7vw,28px);color:#cfe4fb;text-wrap:balance}
 
+#app:has(.run.go) .top{top:44px}
 /* progres */
-.prog{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,38%) minmax(0,1fr);gap:16px;align-items:center;padding:5px 18px;background:#000;font-size:15px;min-height:34px}
+.prog{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,38%) minmax(0,1fr);gap:16px;align-items:center;padding:5px 18px;background:#0d1d36;font-size:15px;min-height:34px}
 .prog span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .prog #nextTxt{text-align:right;color:var(--muted)}
 .seek{display:flex;gap:10px;align-items:center;font-variant-numeric:tabular-nums;font-size:14px}
@@ -75,7 +82,7 @@ input[type=range]{accent-color:var(--bar);flex:1;min-width:0;height:22px;margin:
 .key.add{background:linear-gradient(#f7c3e3,#e468b4);color:var(--now-ink);border-color:#ffd9ef}
 
 /* daftar */
-.panes{min-height:0;background:linear-gradient(#000,#0b1220)}
+.panes{min-height:0;flex:none;height:max(150px,27dvh);background:linear-gradient(#000,#0b1220)}
 .list{overflow-y:auto;min-height:0;margin:0;padding:5px;list-style:none;scrollbar-color:var(--bar) #111a2b}
 .list+.list{border-left:12px solid #111a2b}
 .row{display:flex;align-items:center;gap:11px;min-height:50px;padding:3px 7px 3px 13px;border-radius:4px;cursor:pointer;user-select:none}
@@ -130,7 +137,7 @@ input[type=range]{accent-color:var(--bar);flex:1;min-width:0;height:22px;margin:
 .voc .cb:first-child{border-radius:14px 5px 5px 14px}.voc .cb:last-child{border-radius:5px 14px 14px 5px;min-width:36px;padding:0}
 .voc .st{min-width:44px}.voc .st small{color:#fff}.voc b{font-size:22px;line-height:.95}.voc .cb:last-child svg{font-size:19px}
 .off{opacity:.5}
-#bRun.go{outline:3px solid #fff;outline-offset:2px}
+
 
 .tabs{display:none}
 
@@ -206,8 +213,7 @@ code{background:#05070d;border:1px solid var(--line);border-radius:4px;padding:2
 #toast.show a{pointer-events:auto}
 
 /* layar penuh */
-.fs #app{grid-template-rows:auto minmax(0,1fr) auto auto}
-.fs .top{padding:3px 6px 3px 14px}.fs .only{display:inline-flex}
+.fs #stage{min-height:0}.fs .top{opacity:0;transition:opacity .35s}.fs .top.show,.fs.fsc .top,.fs .top:has(:focus-visible){opacity:1}.fs .only{display:inline-flex}
 .fs .find,.fs .panes,.fs .edit,.fs .tabs,.fs:not(.fsc) .ctl,.fs:not(.fsc) .prog{display:none}
 
 @media(max-width:1180px){
@@ -218,12 +224,12 @@ code{background:#05070d;border:1px solid var(--line);border-radius:4px;padding:2
 }
 @media(max-width:1290px){.ctl{gap:9px 8px;padding-left:8px;padding-right:8px}.grp{gap:5px}.round{width:46px;height:46px;font-size:21px}.cb{padding:0 9px;min-width:44px}.knob .cb{width:44px;min-width:44px}.st{min-width:54px}.led{min-width:52px}}
 @media(max-width:1130px){.ctl{justify-content:center}.tx{display:none}}
-@media(max-height:680px) and (min-width:821px){#app{grid-template-rows:auto minmax(200px,1fr) auto auto minmax(112px,25%) auto}.find>div{padding-top:5px;padding-bottom:5px}}
+@media(max-height:680px) and (min-width:821px){#stage{min-height:200px}.panes{height:max(112px,25dvh)}.find>div{padding-top:5px;padding-bottom:5px}}
 @media(max-width:820px){
   body{overflow:auto}
-  #app{height:auto;min-height:100dvh;display:flex;flex-direction:column}
-  .top{padding:6px 8px}
-  .run{font-size:23px}
+  #app{height:auto;min-height:100dvh}
+  body:not(.fs) .top{position:static;padding:7px 8px;background:linear-gradient(#1f4b7a,#12305a)}
+  .run{font-size:23px;height:38px;line-height:38px}
   #stage{aspect-ratio:16/9;min-height:200px;flex:none;position:sticky;top:0;z-index:3}
   .sign{padding-right:32%}
   .prog{grid-template-columns:1fr;gap:3px;padding:7px 12px}
@@ -232,7 +238,7 @@ code{background:#05070d;border:1px solid var(--line);border-radius:4px;padding:2
   .tabs button{min-height:48px;border:0;border-bottom:4px solid transparent;background:none;font:700 20px/1 var(--cond);color:var(--muted)}
   .tabs [aria-selected=true]{color:#fff;border-color:var(--now2)}
   .find,.panes{grid-template-columns:minmax(0,1fr)}
-  .panes{flex:1}
+  .panes{flex:1;height:auto}
   [data-tab=lib] .q,[data-tab=q] .l{display:none!important}
   .list{overflow:visible}.list+.list{border:0}
   .ctl{position:sticky;bottom:0;z-index:4;justify-content:center;gap:9px 7px}
@@ -271,14 +277,16 @@ code{background:#05070d;border:1px solid var(--line);border-radius:4px;padding:2
 
 <div id="app">
   <header class="top">
-    <div class="run" id="run"><span id="runT"></span></div>
-    <label class="key ic edit" id="catB" title="Jenis musik"><svg class="i"><use href="#genre"/></svg><select id="cat" aria-label="Jenis musik"></select></label>
-    <button class="key ic edit" id="bPanel" aria-label="Panel pengelola dan pengaturan" title="Panel pengelola dan pengaturan"><svg class="i"><use href="#gear"/></svg></button>
+    <button class="key ic edit" id="catB" aria-expanded="false" aria-controls="catM" title="Jenis musik" aria-label="Jenis musik"><svg class="i"><use href="#genre"/></svg></button>
+    <div class="edit" id="catM" role="group" aria-label="Pilih jenis musik"></div>
+    <div class="r"><button class="key ic edit" id="bPanel" aria-label="Panel pengelola dan pengaturan" title="Panel pengelola dan pengaturan"><svg class="i"><use href="#gear"/></svg></button>
     <button class="key ic only" id="bCtl" aria-label="Tampilkan atau sembunyikan tombol" title="Tampilkan atau sembunyikan tombol"><svg class="i"><use href="#slid"/></svg></button>
-    <button class="key ic" id="cFull"><svg class="i"><use href="#full"/></svg></button>
+    <button class="key ic" id="cFull"><svg class="i"><use href="#full"/></svg></button></div>
   </header>
+  <div class="run" id="run"><span id="runT"></span></div>
 
   <main id="stage">
+    <canvas id="amb" width="48" height="27" aria-hidden="true"></canvas>
     <div id="idle"><canvas id="cv"></canvas>
       <div class="sign" id="sign"><h1 id="sT"></h1><p id="sP"></p></div></div>
     <video id="vid" playsinline hidden></video>
@@ -334,7 +342,7 @@ code{background:#05070d;border:1px solid var(--line);border-radius:4px;padding:2
       <button class="cb g6" id="qUp" aria-label="Geser naik" title="Geser naik"><svg class="i f"><use href="#up"/></svg></button>
       <button class="cb g6" id="qDn" aria-label="Geser turun" title="Geser turun"><svg class="i f"><use href="#down"/></svg></button>
     </div>
-    <div class="grp"><button class="cb g7" id="bRun" title="Tulis teks berjalan"><svg class="i"><use href="#text"/></svg><span class="tx">TEKS</span></button></div>
+
   </footer>
 </div>
 
@@ -408,6 +416,7 @@ code{background:#05070d;border:1px solid var(--line);border-radius:4px;padding:2
   <div class="duo" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))">
   <section class="box"><h3>Pencarian YouTube</h3><p id="kInfo"></p><div class="bar"><button class="key" id="kOpen">ATUR KUNCI</button></div></section>
   <section class="box"><h3>Ekstensi pitch dan vokal YouTube</h3><p id="xInfo"></p><div class="bar"><button class="key" id="xOpen">CARA MEMASANG</button><button class="key" id="xGet2">UNDUH</button></div></section>
+  <section class="box"><h3>Teks berjalan</h3><p id="rInfo"></p><div class="bar"><button class="key" id="bRun">TULIS ATAU UBAH</button></div></section>
   <section class="box"><h3>Nama aplikasi</h3><div class="bar"><input type="search" id="appName" maxlength="28" autocomplete="off" aria-label="Nama aplikasi" style="flex:1"></div></section>
   <section class="box"><h3>Cadangan data</h3><p>Berisi daftar lagu dan playlist. File MP3/MP4 tidak ikut, jadi perlu dipilih ulang di perangkat lain.</p>
     <div class="bar"><button class="key" id="bExp">SIMPAN CADANGAN</button><button class="key" id="bImp">MUAT CADANGAN</button><input type="file" id="impF" accept=".json,application/json" hidden></div></section>
@@ -618,6 +627,7 @@ const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(
 const KEY='jazz-karaoke-v1';
 let D={name:'JAZZ KARAOKE',songs:[],lists:[{id:'utama',name:'Playlist Utama',items:[]}],act:'utama',vol:80,run:{text:'',on:false,spd:110,col:'#FFE14D'}};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.songs)&&Array.isArray(s.lists)&&s.lists.length)D={...D,...s}}catch(e){}
+D.lists.forEach(l=>l.items=(l.items||[]).filter(q=>!q.done));
 function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){toast('Data tidak bisa disimpan di browser ini. Simpan cadangan lewat Pengaturan.')}}
 const song=id=>D.songs.find(s=>s.id===id);
 const list=()=>D.lists.find(l=>l.id===D.act)||D.lists[0];
@@ -636,7 +646,13 @@ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('di
 /* ---------- tampilan daftar ---------- */
 let cat='ALL',selS=null,selQ=null;
 const optCat=a=>a.map(c=>`<option value="${c}">${c==='ALL'?'SEMUA MUSIK':c}</option>`).join('');
-$('cat').innerHTML=optCat(CATS);$('cat').onchange=e=>{cat=e.target.value;$('catB').classList.toggle('on',cat!=='ALL');$('catB').title='Jenis musik: '+(cat==='ALL'?'semua':cat);drawLib();$('lib').scrollTop=0};
+$('catM').innerHTML=CATS.map(c=>`<button class="key" data-c="${c}" aria-pressed="${c==='ALL'}">${c==='ALL'?'SEMUA':c}</button>`).join('');
+function catOpen(on){$('catM').classList.toggle('open',on);$('catB').setAttribute('aria-expanded',on)}
+$('catB').onclick=()=>catOpen(!$('catM').classList.contains('open'));
+$('catM').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;$('catM').querySelectorAll('.key').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('catB').classList.toggle('on',cat!=='ALL');$('catB').title='Jenis musik: '+(cat==='ALL'?'semua':cat);showRes(false);drawLib();$('lib').scrollTop=0;catOpen(false)};
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#catM,#catB'))catOpen(false)});addEventListener('blur',()=>catOpen(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')catOpen(false)});
 $('fT').oninput=()=>{showRes(false);drawLib()};
 /* cocok bila tiap kata yang diketik menjadi awal sebuah kata pada judul atau penyanyi */
 const kata=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’]/g,'').split(/[^\p{L}\p{N}]+/u).filter(Boolean);
@@ -762,7 +778,7 @@ $('fT').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();find()}};
 /* lagu dari hasil pencarian otomatis tersimpan di daftar lagu, supaya nadanya diingat */
 function keep(v){let s=D.songs.find(x=>x.yt===v.id);if(!s){s={id:uid(),src:'yt',yt:v.id,title:v.t,artist:'',cat:cat==='ALL'?'OTHERS':cat,pitch:0};if(v.a)s.auto=1;D.songs.push(s);save();drawLib()}return s}
 function addRes(i){addQ(keep(R.items[i]).id);const t=$('res').scrollTop;drawRes();$('res').scrollTop=t}
-function playRes(i){const s=keep(R.items[i]),it=list().items,c=it.findIndex(x=>x.uid===P.item),q={uid:uid(),sid:s.id};if(c>=0)it[c].done=true;it.splice(c+1,0,q);playItem(q.uid);const t=$('res').scrollTop;drawRes();$('res').scrollTop=t}
+function playRes(i){const s=keep(R.items[i]),it=list().items,c=it.findIndex(x=>x.uid===P.item),q={uid:uid(),sid:s.id};it.splice(Math.max(c,0),c>=0?1:0,q);playItem(q.uid);const t=$('res').scrollTop;drawRes();$('res').scrollTop=t}
 $('res').onclick=e=>{if(e.target.closest('[data-back]')){$('fT').value='';showRes(false);return drawLib()}
   const r=e.target.closest('.row'),b=e.target.closest('button');if(!r)return;if(b)return'play' in b.dataset?playRes(+r.dataset.i):addRes(+r.dataset.i);
   $('res').querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));r.classList.add('sel')};
@@ -851,8 +867,8 @@ $('pMove').onchange=e=>{const c=e.target.value,n=pick.size;if(!c)return;D.songs.
 /* ---------- teks berjalan ---------- */
 const COL=['#FFE14D','#FFFFFF','#F5B5DC','#7DE3FF','#8CFFA0'];
 $('rCol').innerHTML=COL.map((c,i)=>`<label style="--c:${c}"><input type="radio" name="rc" value="${c}" aria-label="${['Kuning','Putih','Merah muda','Biru muda','Hijau'][i]}"><i></i></label>`).join('');
-function drawRun(){const R=D.run,go=!!(R.on&&R.text&&P.sid),b=$('run'),t=$('runT');$('bRun').classList.toggle('go',!!(R.on&&R.text));
-  const w=b.classList;w.toggle('go',go);const txt=go?R.text:D.name;if(t.textContent!==txt)t.textContent=txt;t.style.color=go?R.col:'';
+function drawRun(){const R=D.run,go=!!(R.on&&R.text&&P.sid),b=$('run'),t=$('runT');$('rInfo').textContent=R.on&&R.text?'Aktif: '+R.text:'Tidak aktif. Teks muncul di atas video saat lagu diputar.';
+  const w=b.classList;w.toggle('go',go);const txt=go?R.text:'';if(t.textContent!==txt)t.textContent=txt;t.style.color=go?R.col:'';
   if(go){const W=b.clientWidth;b.style.setProperty('--from',W+'px');b.style.setProperty('--dur',((W+t.offsetWidth)/R.spd).toFixed(1)+'s')}}
 addEventListener('resize',()=>drawRun());
 $('bRun').onclick=()=>{const R=D.run;$('rText').value=R.text;$('rSpd').value=R.spd;const c=document.querySelector(`#rCol [value="${COL.includes(R.col)?R.col:COL[0]}"]`);c.checked=true;$('dRun').showModal()};
@@ -866,7 +882,7 @@ class VDelay{
   set(sec){this.d=sec;if(sec&&!this.cv)this.on();if(!sec&&this.cv)this.off()}
   on(){
     const v=this.v;if(!v.requestVideoFrameCallback)return;const c=this.cv=document.createElement('canvas');c.className='jz-tunda';
-    c.style.cssText='position:absolute;object-fit:contain;pointer-events:none;visibility:hidden;background:#000';v.after(c);const g=c.getContext('2d',{alpha:false});
+    c.style.cssText='position:absolute;object-fit:contain;pointer-events:none;visibility:hidden';v.after(c);const g=c.getContext('2d',{alpha:false});
     const cap=()=>{if(this.cv!==c)return;v.requestVideoFrameCallback(cap);if(this.busy>2||this.q.length>70||!v.videoWidth)return;this.busy++;
       const t=performance.now()+this.d*1000,s=Math.min(1,1280/v.videoWidth);
       createImageBitmap(v,s<1?{resizeWidth:Math.round(v.videoWidth*s),resizeHeight:Math.round(v.videoHeight*s)}:{}).then(b=>{this.busy--;if(this.cv===c)this.q.push({t,b});else b.close()},()=>{this.busy--})};
@@ -929,9 +945,17 @@ const E={on:false,win:null,ac:null,st:null,src:null,node:null,then:null};
 const P={item:null,sid:null,src:null,on:false,tok:0,gap:-1,voc:0,vol:D.vol,url:null};
 drawVol();
 function nextItem(){const it=list().items;let i=it.findIndex(q=>q.uid===P.item);
-  if(i<0)i=P.gap>=0?P.gap-1:-1;return it.slice(i+1).find(q=>!q.done&&song(q.sid))||null}
+  if(i<0)i=P.gap>=0?P.gap-1:-1;const ok=q=>q.uid!==P.item&&song(q.sid);return it.slice(i+1).find(ok)||it.find(ok)||null}
 let fLat=0,vd=null;function fDelay(){const d=!vid.hidden&&fLat;if(d&&!vd)vd=new VDelay(vid);if(vd)vd.set(d||0)}
-function show(w){$('idle').hidden=w!=='idle';vid.hidden=w!=='vid';$('ytBox').hidden=w!=='yt';fDelay()}
+/* sisi video diisi warna lembut dari videonya sendiri, bukan pita hitam */
+const amb=$('amb'),ag=amb.getContext('2d');let ambId='';
+function ambient(){
+  const s=P.sid&&song(P.sid);
+  if(s&&s.src==='yt'){if(ambId!==s.yt){const id=ambId=s.yt,m=new Image();ag.clearRect(0,0,48,27);m.onload=()=>{if(ambId===id)ag.drawImage(m,0,0,48,27)};m.src='https://i.ytimg.com/vi/'+id+'/mqdefault.jpg'}}
+  else if(!vid.hidden&&vid.videoWidth){ambId='';try{ag.drawImage(vid,0,0,48,27)}catch(e){}}
+  else if(ambId!=='-'){ambId='-';ag.clearRect(0,0,48,27)}}
+setInterval(()=>{if(!document.hidden)ambient()},700);
+function show(w){$('idle').hidden=w!=='idle';vid.hidden=w!=='vid';$('ytBox').hidden=w!=='yt';fDelay();ambient()}
 function halt(){P.tok++;vid.pause();if(P.url){vid.removeAttribute('src');vid.load();URL.revokeObjectURL(P.url);P.url=null}if(yt&&yt.stopVideo&&P.src==='yt')yt.stopVideo();P.on=false;P.src=null}
 async function playItem(u){
   const q=list().items.find(x=>x.uid===u),s=q&&song(q.sid);if(!s)return;
@@ -956,7 +980,7 @@ vid.onloadedmetadata=()=>{if(P.src==='file')show(vid.videoWidth?'vid':'idle')};
 vid.onplay=()=>{P.on=true;P.wait=false;drawState()};vid.onpause=()=>{if(P.src==='file'){P.on=false;drawState()}};
 vid.onended=()=>finished();
 vid.onerror=()=>{if(P.src==='file'&&P.url){toast('Format file ini tidak didukung browser. Gunakan MP3, WAV, atau MP4 (H.264).');stop()}};
-function finished(){if(!P.sid)return;const q=list().items.find(x=>x.uid===P.item);const n=nextItem();if(q)q.done=true;save();if(n)playItem(n.uid);else{stop();toast('Playlist selesai.')}}
+function finished(){if(!P.sid)return;const n=nextItem();D.lists.forEach(l=>l.items=l.items.filter(x=>x.uid!==P.item));save();if(n)playItem(n.uid);else{stop();toast('Semua lagu di playlist sudah dinyanyikan.')}}
 function stop(){halt();P.item=P.sid=null;P.gap=-1;show('idle');P.vol=D.vol;drawVol();drawPitch();drawQ();drawState()}
 function play(){
   ensureAudio();
@@ -1078,7 +1102,9 @@ setInterval(()=>{const [a,b]=pos();sk.disabled=!b;$('t2').textContent=fmt(b);if(
 /* layar penuh & pintasan */
 /* klik 1: layar penuh dengan daftar lagu; klik 2: hanya video; klik 3: kembali */
 let FS=0;
-function drawFs(){const b=document.body.classList;b.toggle('fs',FS===2);if(FS!==2)b.remove('fsc');
+let pk;function peek(){const t=document.querySelector('.top');t.classList.add('show');clearTimeout(pk);pk=setTimeout(()=>t.classList.remove('show'),3500)}
+document.addEventListener('pointermove',()=>FS===2&&peek());
+function drawFs(){const b=document.body.classList;b.toggle('fs',FS===2);if(FS!==2)b.remove('fsc');peek();
   $('cFull').title=['Layar penuh (F)','Hanya video (F)','Keluar dari layar penuh (F)'][FS];$('cFull').setAttribute('aria-label',$('cFull').title);
   $('cFull').querySelector('use').setAttribute('href',FS===2?'#unfull':'#full');$('cFull').classList.toggle('on',FS>0);setTimeout(drawRun,60)}
 $('cFull').onclick=()=>{const d=document,e=d.documentElement;FS=(FS+1)%3;
