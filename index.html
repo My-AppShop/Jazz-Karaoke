@@ -31,16 +31,20 @@ svg.f{fill:currentColor}
 #app{height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(270px,1fr) auto auto minmax(150px,27%) auto}
 
 /* kategori */
-.top{display:flex;align-items:center;gap:8px;padding:8px 14px;background:linear-gradient(#000,#111a2b)}
-.cats{display:flex;gap:7px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;padding:3px}
-.cats::-webkit-scrollbar{display:none}
-.cat,.key{border:2px solid var(--line);border-radius:6px;background:linear-gradient(#1b2436,#05070d 55%);font:700 20px/1 var(--cond);letter-spacing:.03em;transition:border-color .15s,box-shadow .15s,transform .1s}
-.cat{min-height:44px;padding:0 17px;white-space:nowrap;flex:none}
-.cat[aria-pressed=true]{background:linear-gradient(#5b9fe0,#23588f);border-color:#9fd0ff}
+.top{display:flex;align-items:center;gap:8px;padding:6px 10px 6px 14px;background:linear-gradient(#000,#111a2b)}
+.key{border:2px solid var(--line);border-radius:6px;background:linear-gradient(#1b2436,#05070d 55%);font:700 20px/1 var(--cond);letter-spacing:.03em;transition:border-color .15s,box-shadow .15s,transform .1s}
 .key{min-height:48px;min-width:50px;padding:0 13px;display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:none}
-.top .key{min-height:44px}
-@media(hover:hover){.cat:hover,.key:hover,.round:hover{border-color:var(--glow);box-shadow:0 0 12px #3d9bff88}}
-.cat:active,.key:active,.round:active{transform:scale(.96)}
+.top .key,.top select{min-height:42px;height:42px}
+.top .key{font-size:18px}
+.top select{border:2px solid #9fd0ff;border-radius:6px;background:linear-gradient(#3f7fbd,#23588f);font:700 19px/1 var(--cond);padding:0 10px;width:200px;flex:none}
+.top select option{background:#0F172A;color:#fff}
+.run{flex:1;min-width:0;overflow:hidden;height:42px;position:relative;font:700 27px/42px var(--cond);white-space:nowrap}
+.run span{display:inline-block;padding:0 6px;will-change:transform}
+.run:not(.go) span{font-size:21px;color:var(--muted)}
+.run.go span{animation:jalan var(--dur,18s) linear infinite}
+@keyframes jalan{from{transform:translateX(var(--from))}to{transform:translateX(-100%)}}
+@media(hover:hover){.key:hover,.round:hover{border-color:var(--glow);box-shadow:0 0 12px #3d9bff88}}
+.key:active,.round:active{transform:scale(.96)}
 
 /* layar */
 #stage{position:relative;overflow:hidden;background:#000;min-height:0}
@@ -131,20 +135,52 @@ kbd{font:700 16px/1 var(--cond);border:1px solid var(--line);border-radius:4px;p
 .steps b{font:700 21px/1.1 var(--cond)}.steps span{grid-column:1;color:#b9c6d8;font-size:16px}
 .steps .key{grid-column:2;grid-row:1/3;min-width:112px}
 .steps .ok{border-color:#4ade80}.steps .wait{opacity:.5}
-#toast{position:fixed;left:50%;bottom:112px;transform:translate(-50%,12px);background:#fff;color:#0b1220;font-weight:600;padding:12px 18px;border-radius:7px;max-width:min(620px,92vw);opacity:0;pointer-events:none;transition:.2s;z-index:9;box-shadow:0 8px 30px #000a}
+dialog{color-scheme:dark}
+@media(max-width:1130px){.wl{display:none}}
+#dPan{width:min(1240px,calc(100vw - 20px));height:calc(100dvh - 20px);max-width:none;max-height:none;overflow:hidden}
+#dPan[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+.phead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 20px;background:linear-gradient(var(--bar),#1d3a5c)}
+#dPan h2{padding:0;background:none}
+.pb{overflow:auto;padding:18px 20px;display:grid;gap:18px;align-content:start}
+.box{align-content:start;display:grid;gap:11px;padding:15px;border:2px solid var(--line);border-radius:8px}
+.box h3{margin:0;font:700 22px/1.1 var(--cond)}
+.box p{margin:0;color:#b9c6d8;font-size:16px}
+.duo{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px}
+textarea{width:100%;min-height:170px;resize:vertical;border:2px solid var(--line);border-radius:5px;background:#05070d;color:#fff;padding:11px 12px;font:500 16px/1.5 var(--body)}
+.bar{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.bar select,.bar input[type=search],td select{height:46px;border:2px solid var(--line);border-radius:5px;background:#05070d;padding:0 10px;min-width:0}
+.bar label.ck{display:flex;gap:9px;align-items:center;min-height:44px;cursor:pointer}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--now2);margin:0;flex:none}
+#bMsg{white-space:pre-line}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font:700 17px/1 var(--cond);color:var(--muted);padding:8px;border-bottom:2px solid var(--line)}
+td{padding:7px 8px;border-bottom:1px solid #26334a;vertical-align:middle}
+td b,td small{display:block;overflow-wrap:anywhere}td small{color:var(--muted)}
+.th{width:92px;height:52px;border-radius:4px;background:#05070d;object-fit:cover;display:grid;place-items:center;font-size:24px;color:var(--now1)}
+.ra{display:flex;justify-content:flex-end}
+.mini.d{color:#ffb4b4}
+ol.ins{margin:0;padding-left:22px;display:grid;gap:7px;font-size:16px}
+code{background:#05070d;border:1px solid var(--line);border-radius:4px;padding:2px 6px;font-size:15px}
+.col{display:flex;gap:8px}.col label{cursor:pointer;position:relative}.col input{position:absolute;opacity:0}
+.col i{display:block;width:44px;height:44px;border-radius:50%;border:3px solid transparent;background:var(--c);background-clip:content-box;padding:4px}
+.col input:checked+i{border-color:#fff}.col input:focus-visible+i{outline:3px solid var(--glow)}
+@media(max-width:820px){.duo{grid-template-columns:minmax(0,1fr)}.pb{padding:12px}td .th,.hm{display:none}.phead h2{font-size:22px}}
+#toast{position:fixed;inset:auto;margin:0;border:0;left:50%;bottom:112px;transform:translate(-50%,12px);background:#fff;color:#0b1220;font-weight:600;padding:12px 18px;border-radius:7px;max-width:min(620px,92vw);opacity:0;pointer-events:none;transition:.2s;z-index:9;box-shadow:0 8px 30px #000a}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 #toast a{color:#174f8a}
 #toast.show a{pointer-events:auto}
 
 /* layar penuh */
-.fs #app{grid-template-rows:minmax(0,1fr) auto auto}
-.fs .top,.fs .find,.fs .panes,.fs .edit{display:none}
+.fs #app{grid-template-rows:auto minmax(0,1fr) auto auto}
+.fs .top{padding:3px 6px 3px 14px}
+.fs .find,.fs .panes,.fs .edit{display:none}
 
 @media(max-width:1180px){
   .find label{font-size:17px}
 }
 @media(max-width:1560px){
-  .cat{padding:0 11px;font-size:18px}.find>div{gap:7px;padding:8px 10px}
+  .find>div{gap:7px;padding:8px 10px}
   .ctl{gap:9px 14px;padding-left:12px;padding-right:12px}.grp{gap:6px}.round{width:50px;height:50px;font-size:22px}
   .knob{grid-template-columns:48px 62px 48px}.knob .key{width:48px}.led{font-size:35px;min-width:56px}
 }
@@ -152,7 +188,10 @@ kbd{font:700 16px/1 var(--cond);border:1px solid var(--line);border-radius:4px;p
 @media(max-width:820px){
   body{overflow:auto}
   #app{height:auto;min-height:100dvh;display:flex;flex-direction:column}
-  .top{padding:6px 8px}
+  .top{padding:6px 8px;flex-wrap:wrap}.top select{flex:1;width:auto;min-width:110px}
+  .run{order:5;flex:1 0 100%;height:34px;line-height:34px;font-size:23px}.run:not(.go){display:none}
+  .fs .run{order:0;flex:1}
+  .ctl .last{order:3}
   #stage{aspect-ratio:16/9;min-height:200px;flex:none;position:sticky;top:0;z-index:3}
   .sign{padding-right:32%}
   .prog{grid-template-columns:1fr;gap:3px;padding:7px 12px}
@@ -171,7 +210,7 @@ kbd{font:700 16px/1 var(--cond);border:1px solid var(--line);border-radius:4px;p
   .grp{gap:6px}
   .knob{grid-template-columns:46px 54px 46px}.knob .key{width:46px;min-width:46px}
   .led{font-size:32px;min-width:50px}
-  .ctl .grp{order:2}.ctl .grp:first-child{order:0}.ctl .last{margin:0;order:1}
+  .ctl .grp{order:2}.ctl .grp:first-child{order:0}.ctl .last{margin:0;order:3}
   .round{width:45px;height:45px}.ctl{column-gap:7px}.grp{gap:5px}
   #toast{bottom:230px}
   .fs #app{height:100dvh}.fs #stage{flex:1;aspect-ratio:auto}
@@ -200,8 +239,11 @@ kbd{font:700 16px/1 var(--cond);border:1px solid var(--line);border-radius:4px;p
 
 <div id="app">
   <header class="top">
-    <div class="cats" id="cats" role="group" aria-label="Kategori lagu"></div>
-    <button class="key" id="bSet" aria-label="Pengaturan" title="Pengaturan"><svg class="i"><use href="#gear"/></svg></button>
+    <select id="cat" class="edit" aria-label="Jenis musik" title="Jenis musik"></select>
+    <div class="run" id="run"><span id="runT"></span></div>
+    <button class="key edit" id="bPanel">PANEL<span class="wl"> PENGELOLA</span></button>
+    <button class="key edit" id="bSet" aria-label="Pengaturan" title="Pengaturan"><svg class="i"><use href="#gear"/></svg></button>
+    <button class="key" id="cFull" title="Layar penuh (F)" aria-label="Layar penuh"><svg class="i"><use href="#full"/></svg></button>
   </header>
 
   <main id="stage">
@@ -261,7 +303,7 @@ kbd{font:700 16px/1 var(--cond);border:1px solid var(--line);border-radius:4px;p
       <button class="key" id="qUp" aria-label="Geser naik"><svg class="i f"><use href="#up"/></svg></button>
       <button class="key" id="qDn" aria-label="Geser turun"><svg class="i f"><use href="#down"/></svg></button>
     </div>
-    <div class="grp last"><button class="key" id="cFull" title="Layar penuh (F)" aria-label="Layar penuh"><svg class="i"><use href="#full"/></svg></button></div>
+    <div class="grp last"><button class="key" id="bRun" title="Tulis teks berjalan">TEKS<span class="wl"> BERJALAN</span></button></div>
   </footer>
 </div>
 
@@ -294,16 +336,52 @@ kbd{font:700 16px/1 var(--cond);border:1px solid var(--line);border-radius:4px;p
 </div></dialog>
 
 <dialog id="dYt"><h2>Pitch untuk YouTube</h2><div class="in">
-  <p>Suara tab ini dialihkan ke jendela kecil bernama Mesin Nada, lalu nadanya diubah di sana. Video tetap tampil di layar utama. Cukup diaktifkan sekali setiap membuka aplikasi.</p>
-  <ol class="steps"><li id="y1"><b>Buka Mesin Nada</b><span>Jendela kecil akan muncul. Jangan ditutup selama bernyanyi; boleh diperkecil.</span><button class="key go" id="yOpen">BUKA</button></li>
-  <li id="y2"><b>Bagikan suara tab</b><span>Browser akan meminta izin. Pastikan pilihan suara tab menyala, lalu tekan Bagikan (Share).</span><button class="key go" id="yShare">BAGIKAN</button></li>
-  <li id="y3"><b>Nyalakan suara</b><span>Jika suara belum terdengar, tekan NYALAKAN SUARA di jendela Mesin Nada.</span></li></ol>
-  <p class="err" id="yErr" role="alert" hidden></p>
+  <div class="box"><h3>Pasang sekali, langsung berfungsi seterusnya</h3>
+    <ol class="ins"><li>Tekan UNDUH, lalu klik kanan file <b>jazz-pitch.zip</b> dan pilih Ekstrak Semua (Extract All).</li>
+    <li>Buka <code id="xUrl"></code> di tab baru, lalu nyalakan <b>Mode pengembang</b> (Developer mode).</li>
+    <li>Tekan <b>Muat yang belum dibuka</b> (Load unpacked) dan pilih folder <b>jazz-pitch</b>.</li>
+    <li>Muat ulang aplikasi ini.</li></ol>
+    <p>Jangan hapus folder jazz-pitch setelah dipasang.</p>
+    <div class="acts"><button class="key" id="xCopy">SALIN ALAMAT</button><button class="key go" id="xGet">UNDUH</button></div></div>
+  <div class="box"><h3>Atau pakai sekarang tanpa memasang</h3>
+    <p id="yMsg"></p>
+    <p class="err" id="yErr" role="alert" hidden></p>
+    <div class="acts"><button class="key" id="yShare">AKTIFKAN SEKARANG</button></div></div>
   <div class="acts"><button class="key" data-close>TUTUP</button></div>
 </div></dialog>
 
+<dialog id="dRun"><h2>Teks berjalan</h2><form class="in" id="fRun">
+  <label class="fld"><span>Tulisan</span><textarea id="rText" maxlength="400" style="min-height:96px" placeholder="mis. Selamat ulang tahun untuk Ibu Ani!"></textarea></label>
+  <div class="two"><label class="fld"><span>Kecepatan</span><select id="rSpd"><option value="60">Lambat</option><option value="110">Sedang</option><option value="190">Cepat</option></select></label>
+  <div class="fld"><span>Warna</span><div class="col" id="rCol"></div></div></div>
+  <p>Teks muncul di bagian atas layar selama lagu diputar, juga saat layar penuh.</p>
+  <div class="acts"><button type="button" class="key left" id="rOff">MATIKAN</button><button type="button" class="key" data-close>TUTUP</button><button class="key go">TAMPILKAN</button></div>
+</form></dialog>
+
+<dialog id="dPan"><div class="phead"><h2>Panel Pengelola Lagu</h2><button class="key" data-close>KEMBALI KE LAYAR</button></div>
+<div class="pb">
+  <div class="duo">
+    <section class="box"><h3>Tempel banyak tautan sekaligus</h3>
+      <p>Satu baris satu lagu: <b>Judul | URL | Penyanyi | Kategori</b>. Boleh hanya URL; judulnya diambil dari YouTube.</p>
+      <textarea id="bTxt" aria-label="Daftar tautan" spellcheck="false" placeholder="Judul Lagu | https://youtu.be/... | Nama Penyanyi | DANGDUT&#10;https://www.youtube.com/watch?v=..."></textarea>
+      <p id="bMsg" role="status"></p>
+      <div class="bar"><label for="bCat">Kategori bawaan</label><select id="bCat"></select>
+        <label class="ck"><input type="checkbox" id="bPl">Masukkan juga ke playlist</label>
+        <button class="key go" id="bGo" style="margin-left:auto">TAMBAHKAN SEMUA</button></div></section>
+    <section class="box"><h3>Cara lain</h3>
+      <p>Pilih banyak file MP3, WAV, atau MP4 sekaligus. Nama file berpola "Judul - Penyanyi" terisi otomatis.</p>
+      <button class="key" id="pFile">PILIH BANYAK FILE</button>
+      <p>Tambah satu lagu dengan mengisi formulir.</p>
+      <button class="key" id="pOne">TAMBAH SATU LAGU</button></section>
+  </div>
+  <section class="box"><h3 id="pCount"></h3>
+    <div class="bar"><input type="search" id="pQ" placeholder="Cari judul atau penyanyi" aria-label="Cari lagu" style="flex:1 1 200px"><select id="pCat" aria-label="Saring kategori"></select></div>
+    <div class="bar" id="pBulk" hidden><b id="pSelN"></b><select id="pMove" aria-label="Pindahkan ke kategori"></select><button class="key" id="pToQ">KE PLAYLIST</button><button class="key danger" id="pDel">HAPUS</button></div>
+    <div class="tw"><table><thead><tr><th><input type="checkbox" id="pAll" aria-label="Pilih semua"></th><th class="hm">Gambar</th><th>Lagu</th><th>Kategori</th><th></th></tr></thead><tbody id="pRows"></tbody></table></div></section>
+</div></dialog>
+
 <dialog id="dAsk"><h2 id="aH"></h2><div class="in"><p id="aP"></p><div class="acts"><button class="key" data-close>BATAL</button><button class="key danger" id="aOk"></button></div></div></dialog>
-<div id="toast" role="status"></div>
+<div id="toast" role="status" popover="manual"></div>
 
 <script id="worklet" type="text/plain">
 /* Pengubah nada: membaca ulang suara dengan kecepatan berbeda, lalu menyambung
@@ -375,7 +453,7 @@ const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(
 
 /* ---------- data ---------- */
 const KEY='jazz-karaoke-v1';
-let D={name:'JAZZ KARAOKE',songs:[],lists:[{id:'utama',name:'Playlist Utama',items:[]}],act:'utama',vol:80};
+let D={name:'JAZZ KARAOKE',songs:[],lists:[{id:'utama',name:'Playlist Utama',items:[]}],act:'utama',vol:80,run:{text:'',on:false,spd:110,col:'#FFE14D'}};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.songs)&&Array.isArray(s.lists)&&s.lists.length)D={...D,...s}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){toast('Data tidak bisa disimpan di browser ini. Simpan cadangan lewat Pengaturan.')}}
 const song=id=>D.songs.find(s=>s.id===id);
@@ -388,14 +466,14 @@ const putFile=async(id,f)=>{await idb('readwrite',s=>s.put(f,id));have.add(id)};
 const delFile=id=>{have.delete(id);return idb('readwrite',s=>s.delete(id)).catch(()=>{})};
 
 /* ---------- pesan ---------- */
-let tt;function toast(m,link){const t=$('toast');t.textContent=m;if(link){const a=document.createElement('a');a.href=link;a.target='_blank';a.rel='noopener';a.textContent='Buka di YouTube';t.append(' ',a)}t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),link?7000:4200)}
+let tt;function toast(m,link){const t=$('toast');t.textContent=m;if(link){const a=document.createElement('a');a.href=link;a.target='_blank';a.rel='noopener';a.textContent='Buka di YouTube';t.append(' ',a)}if(t.showPopover){try{t.hidePopover()}catch(e){}t.showPopover()}t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),link?7000:4200)}
 function ask(h,p,ok,fn){$('aH').textContent=h;$('aP').textContent=p;$('aOk').textContent=ok;$('aOk').onclick=()=>{$('dAsk').close();fn()};$('dAsk').showModal()}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 
 /* ---------- tampilan daftar ---------- */
 let cat='ALL',selS=null,selQ=null;
-$('cats').innerHTML=CATS.map(c=>`<button class="cat" data-c="${c}" aria-pressed="${c==='ALL'}">${c}</button>`).join('');
-$('cats').onclick=e=>{const b=e.target.closest('.cat');if(!b)return;cat=b.dataset.c;document.querySelectorAll('.cat').forEach(x=>x.setAttribute('aria-pressed',x===b));drawLib()};
+const optCat=a=>a.map(c=>`<option value="${c}">${c==='ALL'?'SEMUA MUSIK':c}</option>`).join('');
+$('cat').innerHTML=optCat(CATS);$('cat').onchange=e=>{cat=e.target.value;drawLib();$('lib').scrollTop=0};
 $('fT').oninput=$('fA').oninput=()=>drawLib();
 const tag=s=>s.src==='yt'?'<span class="tag">YT</span>':have.has(s.id)?'<span class="tag">FILE</span>':'<span class="tag bad" title="File belum ada di perangkat ini">FILE?</span>';
 const ic=n=>`<svg class="i"><use href="#${n}"/></svg>`;
@@ -403,7 +481,7 @@ function drawLib(){
   const a=$('fT').value.trim().toLowerCase(),b=$('fA').value.trim().toLowerCase();
   const r=D.songs.filter(s=>(cat==='ALL'||s.cat===cat)&&s.title.toLowerCase().includes(a)&&s.artist.toLowerCase().includes(b)).sort((x,y)=>x.title.localeCompare(y.title,'id'));
   $('lib').innerHTML=r.map((s,i)=>`<li class="row${s.id===selS?' sel':''}" data-id="${esc(s.id)}" tabindex="0"><span class="n">${i+1}</span><span class="t"><b>${esc(s.title)}</b><small>${esc(s.artist||'Tanpa nama penyanyi')} · ${esc(s.cat)}</small></span>${tag(s)}<button class="mini" data-e aria-label="Ubah ${esc(s.title)}" title="Ubah">${ic('pen')}</button><button class="mini" data-a aria-label="Masukkan ${esc(s.title)} ke playlist" title="Masukkan ke playlist">${ic('plus')}</button></li>`).join('')||
-   `<li class="empty">${D.songs.length?'<strong>Lagu tidak ditemukan</strong>Coba kata lain atau pilih kategori ALL.':'<strong>Belum ada lagu</strong>Tekan tombol + LAGU, lalu tempel tautan YouTube atau pilih file MP3/MP4.'}</li>`;
+   `<li class="empty">${D.songs.length?'<strong>Lagu tidak ditemukan</strong>Coba kata lain atau pilih SEMUA MUSIK.':'<strong>Belum ada lagu</strong>Tekan + LAGU untuk satu lagu, atau PANEL PENGELOLA untuk memasukkan banyak lagu sekaligus.'}</li>`;
 }
 function drawQ(){
   const L=list();
@@ -420,6 +498,7 @@ function drawNow(){
   $('sign').className='sign'+(s?' song':'');
   $('sT').textContent=s?s.title:D.name;
   $('sP').textContent=s?s.artist:'Pilih lagu, susun playlist, lalu bernyanyi.';
+  drawRun();
   document.title=s?s.title+' · '+D.name:D.name;
 }
 function addQ(sid){const q={uid:uid(),sid};list().items.push(q);save();drawQ();toast('"'+song(sid).title+'" masuk ke playlist.');return q}
@@ -451,10 +530,13 @@ $('plDel').onclick=()=>{$('dPl').close();ask('Hapus playlist?','"'+list().name+'
 let editId=null,autoT='';
 $('sCat').innerHTML=CATS.slice(1).map(c=>`<option>${c}</option>`).join('');
 function ytId(u){u=u.trim();if(/^[\w-]{11}$/.test(u))return u;const m=u.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/|v\/))([\w-]{11})(?![\w-])/);return m?m[1]:null}
+async function ytTitle(id){const u=encodeURIComponent('https://www.youtube.com/watch?v='+id);
+  for(const a of['https://www.youtube.com/oembed?format=json&url=','https://noembed.com/embed?url='])try{const r=await fetch(a+u,{signal:AbortSignal.timeout(7000)});if(r.ok){const j=await r.json();if(j.title)return String(j.title).slice(0,300)}}catch(e){}
+  return ''}
 function srcUI(){const yt=$('sSrc').value==='yt',many=!yt&&!editId&&$('sFile').files.length>1;
   $('wUrl').hidden=!yt;$('wFile').hidden=yt;$('wMeta').hidden=many;$('sFile').multiple=!editId;
   $('sFL').textContent=editId?'Ganti file lagu (boleh dikosongkan)':'File lagu (boleh pilih banyak sekaligus)';
-  $('sNote').textContent=yt?'Pitch untuk lagu YouTube bisa dipakai di Chrome atau Edge pada komputer.':many?$('sFile').files.length+' file dipilih. Judul dan penyanyi diambil dari nama file dengan pola "Judul - Penyanyi".':'Pitch dan mode vokal bisa dipakai. File disimpan di browser perangkat ini.'}
+  $('sNote').textContent=yt?'Pitch untuk lagu YouTube bisa dipakai di Chrome atau Edge pada komputer. Untuk banyak lagu sekaligus, pakai Panel Pengelola.':many?$('sFile').files.length+' file dipilih. Judul dan penyanyi diambil dari nama file dengan pola "Judul - Penyanyi".':'Pitch dan mode vokal bisa dipakai. File disimpan di browser perangkat ini.'}
 function err(m){$('sErr').textContent=m||'';$('sErr').hidden=!m}
 function openSong(id){editId=id||null;const s=id&&song(id);$('fSong').reset();err();autoT='';
   $('dsH').textContent=s?'Ubah lagu':'Tambah lagu';$('sDel').hidden=!s;$('sSrc').disabled=!!s;
@@ -465,8 +547,7 @@ $('sSrc').onchange=()=>{err();srcUI()};
 const fromName=n=>{const p=n.replace(/\.[^.]+$/,'').replace(/_/g,' ').split(/\s+-\s+/);return[p[0].trim()||'Tanpa judul',p.slice(1).join(' - ').trim()]};
 $('sFile').onchange=()=>{srcUI();const f=$('sFile').files;if(f.length===1&&!$('sT1').value){[$('sT1').value,$('sA1').value]=fromName(f[0].name)}};
 $('sUrl').oninput=async()=>{const id=ytId($('sUrl').value);if(!id||editId)return;
-  try{const r=await fetch('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent('https://www.youtube.com/watch?v='+id));if(!r.ok)return;const j=await r.json();
-    if(ytId($('sUrl').value)===id&&(!$('sT1').value||$('sT1').value===autoT))$('sT1').value=autoT=j.title||''}catch(e){}};
+  const t=await ytTitle(id);if(t&&ytId($('sUrl').value)===id&&(!$('sT1').value||$('sT1').value===autoT))$('sT1').value=autoT=t};
 $('fSong').onsubmit=async e=>{e.preventDefault();err();
   const src=$('sSrc').value,c=$('sCat').value,t=$('sT1').value.trim(),a=$('sA1').value.trim(),fs=[...$('sFile').files],s=editId&&song(editId);
   let yt;if(src==='yt'){yt=ytId($('sUrl').value);if(!yt)return err('Tautan YouTube tidak dikenali. Salin tautan dari tombol Bagikan di YouTube.');
@@ -482,9 +563,63 @@ $('fSong').onsubmit=async e=>{e.preventDefault();err();
     toast(s?'Perubahan disimpan.':many?fs.length+' lagu ditambahkan.':'"'+t+'" ditambahkan.');
     if(s)$('dSong').close();else{$('fSong').reset();$('sSrc').value=src;$('sCat').value=c;autoT='';srcUI()}
   }catch(x){err('File gagal disimpan. Ruang penyimpanan browser mungkin penuh.')}
-  $('sOk').disabled=false;save();drawLib();drawQ()};
+  $('sOk').disabled=false;save();drawLib();drawQ();drawPan()};
 $('sDel').onclick=()=>{const id=editId,s=song(id);$('dSong').close();ask('Hapus lagu?','"'+s.title+'" dihapus dari daftar lagu dan semua playlist. Tindakan ini tidak bisa dibatalkan.','HAPUS',()=>{
-  if(P.sid===id)stop();D.songs=D.songs.filter(x=>x.id!==id);D.lists.forEach(l=>l.items=l.items.filter(q=>q.sid!==id));if(s.src==='file')delFile(id);save();drawLib();drawQ()})};
+  delSongs([id])})};
+function delSongs(ids){const z=new Set(ids);if(z.has(P.sid))stop();D.songs.forEach(s=>{if(z.has(s.id)&&s.src==='file')delFile(s.id)});D.songs=D.songs.filter(s=>!z.has(s.id));D.lists.forEach(l=>l.items=l.items.filter(q=>!z.has(q.sid)));z.forEach(i=>pick.delete(i));save();drawLib();drawQ();drawPan()}
+
+/* ---------- panel pengelola ---------- */
+const pick=new Set();
+$('bPanel').onclick=()=>{pick.clear();$('bMsg').textContent='';drawPan(true);$('dPan').showModal()};
+$('bCat').innerHTML=optCat(CATS.slice(1));$('pCat').innerHTML=optCat(CATS);$('pMove').innerHTML='<option value="">Pindah ke kategori…</option>'+optCat(CATS.slice(1));
+function parseLines(){const seen=new Set(),ok=[],bad=[];
+  for(const raw of $('bTxt').value.split(/\r?\n/)){const line=raw.trim();if(!line)continue;
+    let p=line.split(/\s*[|\t]\s*/).map(x=>x.trim()),i=p.findIndex(x=>/^\S*youtu\S*$/i.test(x)&&ytId(x));
+    if(i<0&&p.length<2){const m=line.match(/https?:\/\/\S+/);if(m&&ytId(m[0])){p=[line.replace(m[0],'').replace(/^[\s\-–:,]+|[\s\-–:,]+$/g,''),m[0]];i=1}else if(ytId(line))i=0}
+    if(i<0){bad.push([raw,/[?&]list=/.test(line)?'tautan playlist, bukan video':'tautan video tidak dikenali']);continue}
+    const id=ytId(p[i]);p.splice(i,1);
+    let c='';const k=p.findIndex((x,n)=>n>0&&CATS.indexOf(x.toUpperCase())>0);if(k>0)c=p.splice(k,1)[0].toUpperCase();
+    if(seen.has(id)||D.songs.some(s=>s.yt===id)){bad.push([raw,'sudah ada di daftar',1]);continue}
+    seen.add(id);ok.push({id,title:(p[0]||'').slice(0,300),artist:(p[1]||'').slice(0,300),cat:c})}
+  return{ok,bad}}
+$('bTxt').oninput=()=>{const {ok,bad}=parseLines();$('bMsg').textContent=ok.length||bad.length?ok.length+' lagu siap ditambahkan'+(bad.length?', '+bad.length+' baris dilewati.':'.'):''};
+$('bGo').onclick=async()=>{const {ok,bad}=parseLines();if(!ok.length&&!bad.length){$('bMsg').textContent='Tempel dulu tautannya di kotak di atas.';return}
+  $('bGo').disabled=true;const need=ok.filter(o=>!o.title);let n=0;const q=[...need];
+  if(need.length)$('bMsg').textContent='Mengambil judul dari YouTube…';
+  await Promise.all([0,1,2,3].map(async()=>{let o;while(o=q.shift()){o.title=await ytTitle(o.id);if(!o.title){o.title='Video YouTube '+o.id;o.auto=1}$('bMsg').textContent='Mengambil judul dari YouTube… '+(++n)+'/'+need.length}}));
+  const L=list();
+  for(const o of ok){const s={id:uid(),src:'yt',yt:o.id,title:o.title,artist:o.artist,cat:o.cat||$('bCat').value,pitch:0};if(o.auto)s.auto=1;D.songs.push(s);if($('bPl').checked)L.items.push({uid:uid(),sid:s.id})}
+  const keep=bad.filter(b=>!b[2]);$('bTxt').value=keep.map(b=>b[0]).join('\n');
+  $('bMsg').textContent=ok.length+' lagu ditambahkan.'+(bad.length>keep.length?' '+(bad.length-keep.length)+' dilewati karena sudah ada.':'')+(keep.length?'\n'+keep.length+' baris perlu diperbaiki: '+[...new Set(keep.map(b=>b[1]))].join(', ')+'.':'')+(ok.some(o=>o.auto)?'\nSebagian judul belum terbaca dan akan terisi saat videonya diputar.':'');
+  $('bGo').disabled=false;save();drawLib();drawQ();drawPan()};
+$('pOne').onclick=()=>openSong();
+$('pFile').onclick=()=>{openSong();$('sSrc').value='file';srcUI();$('sFile').click()};
+const panList=()=>{const q=$('pQ').value.trim().toLowerCase(),c=$('pCat').value;return D.songs.filter(s=>(c==='ALL'||s.cat===c)&&(s.title+' '+s.artist).toLowerCase().includes(q)).sort((x,y)=>x.title.localeCompare(y.title,'id'))};
+function drawPan(force){if(!force&&!$('dPan').open)return;const r=panList();
+  $('pCount').textContent='Daftar lagu ('+(r.length===D.songs.length?r.length:r.length+' dari '+D.songs.length)+')';
+  $('pRows').innerHTML=r.map(s=>`<tr data-id="${esc(s.id)}"><td><input type="checkbox" data-p aria-label="Pilih ${esc(s.title)}"${pick.has(s.id)?' checked':''}></td><td class="hm">${s.yt?`<img class="th" loading="lazy" alt="" src="https://i.ytimg.com/vi/${s.yt}/mqdefault.jpg">`:`<span class="th">${ic('note')}</span>`}</td><td><b>${esc(s.title)}</b><small>${esc(s.artist||'Tanpa nama penyanyi')} · ${s.src==='yt'?'YouTube':have.has(s.id)?'File':'File belum ada di perangkat ini'}</small></td><td><select data-c aria-label="Kategori ${esc(s.title)}">${CATS.slice(1).map(c=>`<option${c===s.cat?' selected':''}>${c}</option>`).join('')}</select></td><td><div class="ra"><button class="mini" data-q aria-label="Masukkan ke playlist" title="Masukkan ke playlist">${ic('plus')}</button><button class="mini" data-e aria-label="Ubah" title="Ubah">${ic('pen')}</button><button class="mini d" data-d aria-label="Hapus" title="Hapus">${ic('x')}</button></div></td></tr>`).join('')||`<tr><td colspan="5">${D.songs.length?'Lagu tidak ditemukan.':'Belum ada lagu. Tempel tautan YouTube di kotak di atas.'}</td></tr>`;
+  drawPick()}
+function drawPick(){const r=panList();$('pBulk').hidden=!pick.size;$('pSelN').textContent=pick.size+' dipilih';$('pAll').checked=!!r.length&&r.every(s=>pick.has(s.id))}
+$('pQ').oninput=$('pCat').onchange=()=>{pick.clear();drawPan()};
+$('pAll').onchange=e=>{panList().forEach(s=>e.target.checked?pick.add(s.id):pick.delete(s.id));drawPan()};
+$('pRows').onchange=e=>{const id=e.target.closest('tr').dataset.id;if(e.target.matches('[data-p]')){e.target.checked?pick.add(id):pick.delete(id);drawPick()}else{song(id).cat=e.target.value;save();drawLib()}};
+$('pRows').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.closest('tr').dataset.id;if('q' in b.dataset)addQ(id);else if('e' in b.dataset)openSong(id);else askDel([id])};
+function askDel(ids){ask(ids.length>1?'Hapus '+ids.length+' lagu?':'Hapus lagu?',(ids.length>1?'Lagu yang dipilih':'"'+song(ids[0]).title+'"')+' dihapus dari daftar lagu dan semua playlist. Tindakan ini tidak bisa dibatalkan.','HAPUS',()=>delSongs(ids))}
+$('pDel').onclick=()=>askDel([...pick]);
+$('pToQ').onclick=()=>{const n=pick.size;panList().forEach(s=>pick.has(s.id)&&list().items.push({uid:uid(),sid:s.id}));pick.clear();save();drawQ();drawPan();toast(n+' lagu masuk ke "'+list().name+'".')};
+$('pMove').onchange=e=>{const c=e.target.value,n=pick.size;if(!c)return;D.songs.forEach(s=>{if(pick.has(s.id))s.cat=c});e.target.value='';pick.clear();save();drawLib();drawPan();toast(n+' lagu dipindah ke '+c+'.')};
+
+/* ---------- teks berjalan ---------- */
+const COL=['#FFE14D','#FFFFFF','#F5B5DC','#7DE3FF','#8CFFA0'];
+$('rCol').innerHTML=COL.map((c,i)=>`<label style="--c:${c}"><input type="radio" name="rc" value="${c}" aria-label="${['Kuning','Putih','Merah muda','Biru muda','Hijau'][i]}"><i></i></label>`).join('');
+function drawRun(){const R=D.run,go=!!(R.on&&R.text&&P.sid),b=$('run'),t=$('runT');$('bRun').classList.toggle('go',!!(R.on&&R.text));
+  const w=b.classList;w.toggle('go',go);const txt=go?R.text:D.name;if(t.textContent!==txt)t.textContent=txt;t.style.color=go?R.col:'';
+  if(go){const W=b.clientWidth;b.style.setProperty('--from',W+'px');b.style.setProperty('--dur',((W+t.offsetWidth)/R.spd).toFixed(1)+'s')}}
+addEventListener('resize',()=>drawRun());
+$('bRun').onclick=()=>{const R=D.run;$('rText').value=R.text;$('rSpd').value=R.spd;const c=document.querySelector(`#rCol [value="${COL.includes(R.col)?R.col:COL[0]}"]`);c.checked=true;$('dRun').showModal()};
+$('fRun').onsubmit=e=>{e.preventDefault();const t=$('rText').value.replace(/\s+/g,' ').trim();if(!t)return toast('Tulis dulu teksnya.');
+  D.run={text:t,on:true,spd:+$('rSpd').value,col:document.querySelector('#rCol :checked').value};save();drawRun();$('dRun').close();if(!P.sid)toast('Teks tersimpan dan akan muncul saat lagu diputar.')};
+$('rOff').onclick=()=>{D.run.on=false;save();drawRun();$('dRun').close();toast('Teks berjalan dimatikan.')};
 
 /* ---------- mesin suara ---------- */
 const vid=$('vid');let ac,node,gain,ana,pitchOK=null,audioP;
@@ -513,13 +648,14 @@ function loadYT(){
         onReady:()=>{clearTimeout(tm);ok(yt)},onStateChange:e=>ytState(e.data),onError:e=>ytErr(e.data)}})};
     const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{clearTimeout(tm);no()};document.head.append(s);
   }).catch(()=>{ytP=null;throw 0})}
-function ytState(n){if(P.src!=='yt')return;if(n===0)finished();else if(n===1||n===2){P.on=n===1;P.wait=false;drawState()}}
+function ytState(n){if(P.src!=='yt')return;if(n===0)finished();else if(n===1||n===2){P.on=n===1;P.wait=false;drawState();const s=song(P.sid),t=s&&s.auto&&yt.getVideoData&&(yt.getVideoData()||{}).title;if(t){s.title=t;delete s.auto;save();drawLib();drawQ()}}}
 function ytErr(c){if(P.src!=='yt')return;const s=song(P.sid);
   const m=c===100?'Video sudah dihapus atau bersifat pribadi.':c===101||c===150?'Pemilik video tidak mengizinkan video ini diputar di luar YouTube.':c===153?'YouTube menolak karena aplikasi dibuka langsung dari file. Buka lewat alamat GitHub Pages.':'Video YouTube ini gagal diputar.';
   toast(m,'https://www.youtube.com/watch?v='+s.yt);P.on=false;drawState();
   if(c!==153&&nextItem()){const k=P.tok;setTimeout(()=>k===P.tok&&finished(),5000)}}
 
 /* ---------- pemutar ---------- */
+const X={on:false};
 const E={on:false,win:null,ac:null,st:null,src:null,node:null,then:null};
 const P={item:null,sid:null,src:null,on:false,tok:0,gap:-1,voc:0,vol:D.vol,url:null};
 drawVol();
@@ -573,15 +709,25 @@ function drawVol(){$('vN').textContent=P.vol}
 function applyVol(){if(gain)gain.gain.setTargetAtTime(P.vol/100,ac.currentTime,.02);if(yt&&yt.setVolume)yt.setVolume(P.vol)}
 function setVol(v){P.vol=D.vol=clamp(v,0,100);const s=P.sid&&song(P.sid);if(s)s.vol=P.vol;save();drawVol();applyVol()}
 $('vD').onclick=()=>setVol(P.vol-5);$('vU').onclick=()=>setVol(P.vol+5);
-const ytFx=()=>P.src==='yt'&&!!E.on;
+const ytFx=()=>P.src==='yt'&&(X.on||!!E.on);
 const fxOn=()=>isFile()?pitchOK!==false:ytFx();
 const pv=()=>fxOn()&&P.sid?song(P.sid).pitch||0:0;
 function drawPitch(){const ok=fxOn(),v=pv(),y=P.src==='yt';$('pN').textContent=v>0?'+'+v:v;$('pK').classList.toggle('off',!ok&&!y);$('cVoc').classList.toggle('off',!ok&&!y);$('cVoc').classList.toggle('on',ok&&P.voc>0);
-  $('pL').textContent=y&&!E.on?'AKTIFKAN':'PITCH'}
+  $('pL').textContent=y&&!ytFx()?'AKTIFKAN':'PITCH'}
 /* Lagu file diolah di tab ini; lagu YouTube diolah di Mesin Nada. Tidak pernah dua kali. */
 function applyPitch(){const f=isFile(),m=on=>({ratio:on?2**(pv()/12):1,mode:on?P.voc:0});
-  if(node)node.port.postMessage(m(f));if(E.node)E.node.port.postMessage(m(P.src==='yt'))}
-function canFx(then){if(P.src==='yt'){if(E.on)return true;openEng(then)}else if(!isFile())toast('Putar dulu sebuah lagu.');else if(pitchOK===false)toast('Browser ini tidak mendukung pengubah nada. Gunakan Chrome atau Edge terbaru.');else return true}
+  if(node)node.port.postMessage(m(f));if(E.node)E.node.port.postMessage(m(P.src==='yt'&&!X.on));if(X.on&&P.src==='yt')xSend({jz:'set',...m(true)})}
+/* Ekstensi "Jazz Karaoke Pitch" mengolah suara langsung di pemutar YouTube. */
+function xSend(m){const f=$('ytBox').querySelector('iframe');if(f&&f.contentWindow)f.contentWindow.postMessage(m,'*')}
+setInterval(()=>{if(P.src==='yt'&&!X.on&&!X.bad)xSend({jz:'hi'})},500);
+addEventListener('message',e=>{const f=$('ytBox').querySelector('iframe');if(!f||e.source!==f.contentWindow||!e.data||!e.data.jz)return;
+  if(e.data.jz==='ok'&&!X.on&&!X.bad){X.on=true;if(E.on)engOff();drawPitch();if($('dYt').open){$('dYt').close();const g=E.then;E.then=null;if(g)g()}applyPitch()}
+  if(e.data.jz==='err'){X.on=false;X.bad=true;drawPitch();toast('Ekstensi tidak bisa mengolah video ini. Tekan PITCH untuk memakai cara lain.')}});
+const EXT_ZIP="UEsDBBQAAAAIAIeDm10uFH/NDQEAAAICAAAYAAAAamF6ei1waXRjaC9tYW5pZmVzdC5qc29ujY/NasNADITvfgqhY3Dtlt78CC2FHHopxRh5VyEbe6WwPzFNyLuX2KFtoIccNRq+mTkVAOhJ3IZj6g4colPBBp7Ly0PIMzaAL3Q8wisF0oFh7ZLZ4vz/9eNT9bholqMJbp+u+hsLuWEgAUsCniWHLJdTyBIcnGWFD83vuWewDmg/uoGig7+R1UI2KokldQs/YgOfpwJgHpDMlmcFtyntY1PX0zRVX5pT7rky6mv2Pdt6hSX8Z3kQNaqDu/W25cLfLehrgWoXsS0BaRy7TSA/B6eQuQQMWTpKl+FWTfZz3UQhYQFwnnE4cd+RMRyj60fuAkfNwSztT4A3N04ahpF/Iu8Zet/EFbZwbotz8Q1QSwMEFAAAAAgAwIObXbAXLr7MBwAA3hEAABUAAABqYXp6LXBpdGNoL2NvbnRlbnQuanOdV1tz27oRfvevWL9YoHiJJNuZ1jRy5sQ9Z+rGbjJOOp2Oxg8gCUmIQIABQcmyrP/eWYKkSCdpZvoigdjFXr69YPFmDP9gz8/wgRmm1xw+CZuuriDnalklbAWKZQw2IuMa/qOrL1XCYcfUEizLCyEhE5AxyXJghRRrVoqBtOgEAP7O1I4BW1uxgERIdmTNeS6URXIEX0TG1qh2J/KCKciYAtvuLYUROWTM4mEGRaUiGL85IcQD+g72JwBiAWQrVKa3kdUFUErBfXpguK2Mik8AUq1KCzlbc6BQsryQ/IFZ3soASCUrS/i9yoT+tzZrye0no1NeltrA3h03VWq1IR7swa5EGRXaWKCwP8RwgEMtRXILH+JGm+FLUVpujoIoEBVA6kyHD0AhjeEQn7wZw6c+6hiEPGEpg0oi4mXFDIOMqyVTsOYpL5hlChJuEp6xACSTVQ0gy5NKLdGUQluN7BiATIAVVqxd+JZc6jxhaomkgkmhlpALI4oIvvC80A32CTdoT422A6fOj88rsbDAnyxX2U/w2rd4t4A5hMuq4IZ4cf1RA3hP315enl/G9ccdVXwLf0rN7Pnsd2PYjiD1refIDz8lH+Vta3lv3QFDp26R64zTSY/tht4zu4qMrlRGjrkwjiazRtmfP+WYXvYVsp/ztaKSn7JcDkQV1LkQOhPDtxfu/Dc6cYvFwAfMvUirnJclW3LK6bu9WJCRYVboEQgFPMKa8Roo3FdUk2NkRFC+46uRalhxfUCFmNjMkvfBUxNHl9zC+bWQWhvy5AWWPoUiuHde3Mc9zpS+n4uz+0fUe2o9V5OQ9lme6fs5EeHUO7t/DLL6w3cf3H3M8MOdaM/70eXYjkkWPvt2TGbj5/BynPoX4yzkuHE+JmmYeT4Pnz3Pax0pU204eQp2QWl5MXBofxc8BPfBzaF2IcZKTukk4HTKw7861QttCO6v6SReX9/Ea586MU5CRe/m5Mlfo63+Q7cMNri/O+43yzj1aTXexNynm/HmMHDuTQ1u+c1Ywo/GF1KknGTCDAx/6kfCJYdXm5/w0tLwVi2EEnYXSLZ00WFDb2S7K6/dKomlTy9ar0q32SL35GfCjGVw4WE8y3eoxNvXqsoYVcjDoWdcTiVbxkNLXqvPwwvUnfsXsfT9X+id/UpvUzUOCFc6hU/rw2zZlpKr8hbYwnUuIlQR6MoO0L2lQhXzyWPwkerK4kLRj/PJYyS5WtpV0KSNadKmd1LSW2Q3ht7Op48vLzLYNjU+BEDQSSyuVSzQ95ri7hFG5W9yLh6vJkFC5W/G1Ou44RALcqxZSqdeQlnMZclfU2Yeo8kPKedIoYSFiTeO/tIKvpuTrS8wQSmLH44fiWM49Nvt1lcDj7VLxZw9OUU3gQN63G1PAhNOPc+fXfgqWAkqte9yzm8MEAti0J+zs1MXK69pj7022ib5L2GsO46T0mRVRre+CJvkEAuSXUvtNDTVFU69Dqzs3UoMiFPvMAiQKxxL7oLGpCDp9h6CgZnHiC0681rcljS6DKNLh1KqS1IvPt2OydSZunjjcPQ6YQCMsvHSf2XBNw/PLL04oUmP+vCK2glx2z41TWGEYUtrHcVcnwvMBbEgH+fTRw9/cCfpisv0U6NpYdZU3NXX4eS7QYiMCpwlwhKHiVFwHCy8QY/HG/+DmxjqqwhB3zJVD11Q32VXMA0A0/kKJnAIIK1wyFKVlAEkVbkDCgsmS94fAYXCOayewTKdVjlXNvpWcbP7zCWvB5ZRPfRGK5vLyxAPhPXGyIOXl/99ZuQdNVkuJVDIUVEznxbM4MlCl/be3dwkD2A07h8rqnLVGYj+nJ3hX1RyS9D5mpWVO5XColKpFVrBSus12XjQb1wsRST41s1oN1pZ/mSJF0BpkMLSKDWcWX7PM8H+kBx9+qwrk3KyacKAeJfcNmOH2UGbuGzLBGqIWG/+i1iW3euskpykK6NzHplKWZHzaMntvx7uyGjbMH4tR8dMdtaqvrGNwH/qjBOWBjDMFtiDrmxR2ZsVU4rLG10pewXz2SMcOqmlSaNUK8VTS5QXg+q+WBplvLRCYf4gqeSYUBnCrdxc1Y9P1og8QMpsugLCvQ6GJmAYZLZGU6PjgOcFtU8dzJ9TI4rjjEymk9lFALMAZp3NKtKqBrS5j4AC3xxfKL3Zq6ZEQhWVfV8tFtwEoN2eQ8ZtHsu8iNorbj4XGI4Gur8xy8jEC+C7zan3+BjAfK5/xP3dJnJ3bhz6MchE2QKPUP9fUSleTbtkX78HryDrAj5oPXvYBIB5gzKOM+ywZFhRyB0ZlsymjqRQ7SMFX5anGyx67CX952RDw/J8eanLcwOnlMLmmBz1s5Qp64bu+lk6xVo+rTexZw0FQtuw2s7ZFV3T1VzRNaUeDxOybjZkD1+fr2DEjRkhMsMO2CrrOvvr/tiiiIajR5jOtn4jUwqjsioLrjKejTxoqIaXVc6JF9WGtC/yNiTYx0g3u7Is+2PDlb3Di0BxQ0ZNMEcB9F7hqJtHZd2GakAHjROxPnXvk94y+vr8fWg6krN+JUbeACO9HnXJ8wP+ktvR6zrHGPj9h1SAvb3bwojGvdgbeEchusSQG7imMMNVjpsTt7qmcI6he32jmfZGy+EQt3nahg1/nd0lt7fKcrNhktRMAUwnk4kXnxw8xP2/UEsDBBQAAAAIAMCDm13V+49wGQQAAAwJAAAVAAAAamF6ei1waXRjaC93b3JrbGV0LmpzhVZbT+M4FH7nV3hewI6d0JYW7U4wowFpJCQqUHelfaj64CRuatWxg+PQFqb/feU4aRt2ES/RuZ/v3KxcBuCZq7xO2AoolrHvoOBFwlIGaslUDqqaGQYyrnKmwJqnvGSWKZBwk/CMESCZrEHB1Y4VSa3yMwBAqa125mrHQCaAFVaswc4Fy7nURcJU7lQlk0LloBBGlBH4mxelBlZkbO2COzwRCC7PUsmqCjwLm67+WomlBXxrucoq8LPOhP5Hm7Xk9tnolFeVNu9nAKRaVdbUqdUGIicAoKpLbiCKG8auRBVN6fVkcjWJG+aRKr4Bv6Rm9mr00xi2g057jbx69qn6GG/TxLv2DoYOPVHojNPBidk9nTK7ioyuVQYrVpSSz5jlQTQYtcl+fWoxnJwmZJ/bdaGST00mvVAl9SWEHmJ4Pfb+L3TgiWWvhlIbG2lV8KpiOaec3r6LJbwwzAp9AYQCPMqYZahtheeiRh07Q9eU/9g1nWpNHb13CfdnADAL78i2nWMzWiB8XUuptYFbRCzdhoJMfRXT+MQypXdzcT5duLzfLDLc1kaB9NTkjd7NoQiH6Hy6IFnDYM9wz4wc4z06fxxNAhvALHzDNoCj4C2cBCkeB1nIneAqgGmYIczDN4RQV0iVasPhluxIZXnZK+j9kczIlNzvmxJiyR3yAeF0yMM/feqlNtDJ13QQr2/u4zWmPoyPUNPHOdzitcOKZweSvDr57ihvyTjFtA5eY47pa/C67xV32TS3ejEW8iP4UoqUw0yYHvDt6ST8cqAGfsIrS8MHtRRK2B2RLPfTYf1qZCeVN55KYonpuKuq8sKuc1ucCRNIMkZuntWtS4Lem1RV7FLI/f4EXEEly+M+ko/pi3Dschd4HEuMv8g7+ipvezW+Ef50SkwbZ5Z3p+SvvGts6V8uKFRJdG173X2gQpXzwYI8UV1bRyj6NB8sIslVblekXRvTrs2Jp6QPztwY+jAfLn7/lmTT3ni/AYIOYnGjYuFqbzQAODmj8oeci8X3AUmo/GFMQ8ethVjC481SOkQJZTGXFf+oGSFGk//VXDkNhSxMUBD90QV+nMMNFm5BKYtnRybxBvvT53aDVa9i7VexYFuf6J74RgcH8YCYcIgQHo2xIitBpcZ+53ALQCyhcfWcn3/zs0Lt83jyjHZL/mUbmxfHR2m3KqMbLMJ2OcQSZjdS+wztdYVDdGhWdrsSPeUQ7XsD8odj4SNpIZHkIJuRHszjxJYHeF3fchpNwmjiu5TqCjbE80MAhx7q8tL3ER2CAcAoC3L8AcELcj45ihOanGhnH7SHIF6MqWkPIww7XVeo2/W5cLsglvBpPlwg93GS5HBc5nQ12ifMmpr7+9qfGZ6LynJz+EOAF6X7lwgr9zNxQY4/Fig++xdQSwECFAMUAAAACACHg5tdLhR/zQ0BAAACAgAAGAAAAAAAAAAAAAAApIEAAAAAamF6ei1waXRjaC9tYW5pZmVzdC5qc29uUEsBAhQDFAAAAAgAwIObXbAXLr7MBwAA3hEAABUAAAAAAAAAAAAAAKSBQwEAAGphenotcGl0Y2gvY29udGVudC5qc1BLAQIUAxQAAAAIAMCDm13V+49wGQQAAAwJAAAVAAAAAAAAAAAAAACkgUIJAABqYXp6LXBpdGNoL3dvcmtsZXQuanNQSwUGAAAAAAMAAwDMAAAAjg0AAAAA";
+$('xUrl').textContent=/Edg\//.test(navigator.userAgent)?'edge://extensions':'chrome://extensions';
+$('xCopy').onclick=()=>navigator.clipboard.writeText($('xUrl').textContent).then(()=>toast('Alamat disalin. Tempel di tab baru.'),()=>toast('Ketik alamat itu di tab baru.'));
+$('xGet').onclick=()=>{const a=document.createElement('a');a.href='data:application/zip;base64,'+EXT_ZIP;a.download='jazz-pitch.zip';a.click()};
+function canFx(then){if(P.src==='yt'){if(ytFx())return true;openEng(then)}else if(!isFile())toast('Putar dulu sebuah lagu.');else if(pitchOK===false)toast('Browser ini tidak mendukung pengubah nada. Gunakan Chrome atau Edge terbaru.');else return true}
 function setPitch(v){song(P.sid).pitch=clamp(v,-12,12);save();drawPitch();applyPitch()}
 const stepPitch=d=>{const f=()=>setPitch(pv()+d);if(canFx(f))f()};
 $('pD').onclick=()=>stepPitch(-1);$('pU').onclick=()=>stepPitch(1);$('pN').onclick=()=>{if(canFx())setPitch(0)};
@@ -593,27 +739,31 @@ $('cRst').onclick=()=>{setVol(80);P.voc=0;if(fxOn())song(P.sid).pitch=0;save();a
    keluar dari jendela kecil. Jendela terpisah perlu agar hasilnya tidak ikut tertangkap lagi. */
 const canCap=()=>!!(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia&&navigator.mediaDevices.getSupportedConstraints().suppressLocalAudioPlayback);
 function yErr(m){$('yErr').textContent=m||'';$('yErr').hidden=!m}
-function drawEng(){const w=E.win&&!E.win.closed;$('y1').className=w?'ok':'';$('yOpen').textContent=w?'TERBUKA':'BUKA';$('yOpen').disabled=!!w;$('y2').className=E.on?'ok':w?'':'wait';$('yShare').disabled=!w||E.on;$('yShare').textContent=E.on?'SELESAI':'BAGIKAN';$('y3').className=E.on?'':'wait'}
+function drawEng(){$('yShare').disabled=E.busy||E.on;$('yMsg').textContent=E.on?'Tekan NYALAKAN SUARA di jendela kecil Mesin Nada.':'Setujui permintaan berbagi tab dengan pilihan suara menyala, lalu tekan NYALAKAN SUARA di jendela kecil yang muncul. Perlu diulang setiap membuka aplikasi.'}
 function openEng(then){
   if(!canCap())return toast('Pitch YouTube hanya bisa di Chrome atau Edge pada komputer, tidak di HP atau tablet.');
   E.then=then||null;yErr();drawEng();if(!$('dYt').open)$('dYt').showModal()}
-$('yOpen').onclick=()=>{yErr();
+function openWin(){
+  if(E.win&&!E.win.closed)return E.win;
   const w=window.open('','mesinNada','popup,width=400,height=250,left='+Math.max(0,screen.availWidth-420)+',top='+Math.max(0,screen.availHeight-330));
-  if(!w)return yErr('Jendela diblokir browser. Izinkan pop-up untuk alamat ini, lalu coba lagi.');
+  if(!w)return null;
   w.document.title='Mesin Nada';
-  w.document.body.innerHTML='<style>body{margin:0;min-height:100vh;display:grid;place-content:center;gap:12px;justify-items:center;text-align:center;background:#0F172A;color:#fff;font:500 17px/1.35 "Segoe UI",Arial,sans-serif;padding:16px;box-sizing:border-box}b{font-size:23px}button{font:700 17px Arial;padding:13px 20px;border-radius:6px;border:0;background:#E468B4;color:#1A0614;cursor:pointer}</style><b id="h">Mesin Nada siap</b><span id="s">Kembali ke layar karaoke dan tekan BAGIKAN.</span><button id="b" hidden>NYALAKAN SUARA</button>';
-  E.win=w;w.addEventListener('pagehide',()=>engOff('Mesin Nada ditutup, jadi pitch YouTube nonaktif.'));drawEng()};
-$('yShare').onclick=async()=>{yErr();const w=E.win;if(!w||w.closed)return drawEng();$('yShare').disabled=true;
-  let st;
+  w.document.body.innerHTML='<style>body{margin:0;min-height:100vh;display:grid;place-content:center;gap:12px;justify-items:center;text-align:center;background:#0F172A;color:#fff;font:500 17px/1.35 "Segoe UI",Arial,sans-serif;padding:16px;box-sizing:border-box}b{font-size:23px}button{font:700 17px Arial;padding:13px 20px;border-radius:6px;border:0;background:#E468B4;color:#1A0614;cursor:pointer}</style><b id="h">Mesin Nada</b><span id="s">Setujui berbagi tab di layar karaoke.</span><button id="b" hidden>NYALAKAN SUARA</button>';
+  E.win=w;w.addEventListener('pagehide',()=>engOff('Mesin Nada ditutup, jadi pitch YouTube nonaktif.'));return w}
+$('yShare').onclick=async()=>{yErr();E.busy=true;drawEng();
+  let st,w;
   try{
-    st=await navigator.mediaDevices.getDisplayMedia({preferCurrentTab:true,selfBrowserSurface:'include',surfaceSwitching:'exclude',systemAudio:'exclude',
+    /* izin diminta dulu, jendela dibuka sesudahnya: cukup satu klik */
+    const ask1=navigator.mediaDevices.getDisplayMedia({preferCurrentTab:true,selfBrowserSurface:'include',surfaceSwitching:'exclude',systemAudio:'exclude',
       video:{width:{max:320},frameRate:{max:1}},
       audio:{suppressLocalAudioPlayback:true,echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:2}});
+    ask1.catch(()=>{});w=openWin();st=await ask1;
+    if(!w)throw Error('Jendela Mesin Nada diblokir browser. Izinkan pop-up untuk alamat ini, lalu coba lagi.');
     const t=st.getAudioTracks()[0],v=st.getVideoTracks()[0];
     if(v.getSettings().displaySurface!=='browser')throw Error('Yang dibagikan harus tab ini, bukan jendela atau seluruh layar. Coba lagi.');
     if(!t)throw Error('Suara tab belum ikut dibagikan. Coba lagi dan nyalakan pilihan suara tab.');
     if(t.getSettings().suppressLocalAudioPlayback===false)throw Error('Browser ini tidak bisa membisukan suara asli. Perbarui Chrome atau Edge.');
-    if(w.closed)throw Error('Mesin Nada tertutup. Buka lagi, lalu bagikan.');
+    if(w.closed)throw Error('Jendela Mesin Nada tertutup. Coba lagi.');
     const x=new w.AudioContext({latencyHint:'interactive'});E.ac=x;E.st=st;
     const u=w.URL.createObjectURL(new w.Blob([$('worklet').textContent],{type:'text/javascript'}));
     await x.audioWorklet.addModule(u);w.URL.revokeObjectURL(u);
@@ -625,9 +775,9 @@ $('yShare').onclick=async()=>{yErr();const w=E.win;if(!w||w.closed)return drawEn
     d.getElementById('b').onclick=()=>x.resume();x.onstatechange=()=>{if(w.closed)return;ui();if(x.state==='running'&&E.on&&$('dYt').open){$('dYt').close();toast('Pitch YouTube aktif.')}};ui();
     E.on=true;const f=E.then;E.then=null;drawPitch();if(f&&P.src==='yt')f();applyPitch();
     if(x.state==='running'){$('dYt').close();toast('Pitch YouTube aktif.')}else w.focus();
-  }catch(e){if(st)st.getTracks().forEach(k=>k.stop());if(E.ac&&E.ac.state!=='closed')E.ac.close().catch(()=>{});E.ac=E.node=E.src=E.st=null;
-    yErr(e.name==='NotAllowedError'?'Izin berbagi belum diberikan. Tekan BAGIKAN untuk mencoba lagi.':e.name==='Error'?e.message:'Suara tab gagal ditangkap. Muat ulang halaman, lalu coba lagi.')}
-  drawEng()};
+  }catch(e){if(st)st.getTracks().forEach(k=>k.stop());if(E.ac&&E.ac.state!=='closed')E.ac.close().catch(()=>{});E.ac=E.node=E.src=E.st=null;if(w&&!w.closed)w.close();E.win=null;
+    yErr(e.name==='NotAllowedError'?'Izin berbagi belum diberikan. Tekan AKTIFKAN SEKARANG untuk mencoba lagi.':e.name==='Error'?e.message:'Suara tab gagal ditangkap. Muat ulang halaman, lalu coba lagi.')}
+  E.busy=false;drawEng()};
 function engOff(m){const was=E.on;const {st,ac:x}=E;E.on=false;E.st=E.ac=E.node=E.src=null;if(st)st.getTracks().forEach(k=>k.stop());if(x&&x.state!=='closed')x.close().catch(()=>{});
   setTimeout(()=>{if(E.win&&E.win.closed)E.win=null;drawEng()},300);drawPitch();applyPitch();if(was&&m)toast(m)}
 window.addEventListener('pagehide',()=>{if(E.win&&!E.win.closed)E.win.close()});
